@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nos projets — ALTO</title>
+  <meta name="description" content="Architecture, intérieurs et extérieurs : découvrez les villas et intérieurs conçus par le studio ALTO.">
+  <meta name="theme-color" content="#fefcf8">
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+
+  <!-- Polices hébergées localement : préchargement des deux principales -->
+  <link rel="preload" href="assets/fonts/sora-variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/inter-variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preconnect" href="https://images.unsplash.com">
+
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/responsive.css">
+
+  <!-- Indique au CSS que JavaScript est actif (pour les animations) -->
+  <script>document.documentElement.classList.add("js");</script>
+</head>
+<body class="page-projets">
+  <a class="skip-link" href="#contenu">Aller au contenu</a>
+
+  <!-- ===================== HEADER (identique sur toutes les pages) ===================== -->
+  <header class="site-header">
+    <div class="site-header__inner container">
+      <a class="site-header__logo logo" href="index.html" aria-label="ALTO, retour à l'accueil"><span class="logo__word">alto</span></a>
+
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu">
+        <span class="menu-toggle__label">Menu</span>
+        <span class="menu-toggle__icon" aria-hidden="true"></span>
+      </button>
+
+      <div class="site-header__actions">
+        <ul class="lang-switch " aria-label="Langue du site">
+          <li><a href="#" data-lang="fr" aria-current="true" lang="fr">FR</a></li>
+          <li><a href="#" data-lang="en" aria-disabled="true" lang="en" title="English version coming soon">EN</a></li>
+          <li><a href="#" data-lang="ar" aria-disabled="true" lang="ar" title="النسخة العربية قريبًا">AR</a></li>
+        </ul>
+        <a class="btn-pill" href="contact.html">Décrire mon projet</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================== MENU PLEIN ÉCRAN ===================== -->
+  <div class="menu" id="menu" inert>
+    <div class="menu__inner container">
+      <nav class="menu__nav" aria-label="Navigation principale">
+        <ul>
+          <li style="--i:0"><a class="menu__link" href="projets.html" aria-current="page"><span>01</span>Nos projets</a></li>
+          <li style="--i:1"><a class="menu__link" href="services.html"><span>02</span>Nos services</a></li>
+          <li style="--i:2"><a class="menu__link" href="apropos.html"><span>03</span>À propos</a></li>
+          <li style="--i:3"><a class="menu__link" href="contact.html"><span>04</span>Décrire mon projet</a></li>
+        </ul>
+      </nav>
+      <div class="menu__aside">
+        <div>
+          <p class="label">Contact</p>
+          <a href="mailto:contact@domaine.fr">contact@[domaine].fr</a>
+          <a href="tel:+33000000000">+33 [téléphone]</a>
+          <a href="https://wa.me/33000000000" target="_blank" rel="noopener">WhatsApp</a>
+        </div>
+        <div>
+          <p class="label">Suivre ALTO</p>
+          <a href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram</a>
+          <a href="https://www.linkedin.com/" target="_blank" rel="noopener">LinkedIn</a>
+        </div>
+        <div class="menu__mobile-only">
+          <ul class="lang-switch " aria-label="Langue du site">
+          <li><a href="#" data-lang="fr" aria-current="true" lang="fr">FR</a></li>
+          <li><a href="#" data-lang="en" aria-disabled="true" lang="en" title="English version coming soon">EN</a></li>
+          <li><a href="#" data-lang="ar" aria-disabled="true" lang="ar" title="النسخة العربية قريبًا">AR</a></li>
+        </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <main id="contenu">
+    <!-- ===== En-tête de page ===== -->
+    <section class="page-intro">
+      <div class="page-intro__inner container">
+        <h1 class="display" data-reveal>Nos projets</h1>
+        <p class="page-intro__text lead" data-reveal data-reveal-delay="120">Architecture, intérieurs et extérieurs : chaque projet est pensé comme une pièce unique.</p>
+      </div>
+    </section>
+
+    <!-- ===== Filtres et affichage ===== -->
+    <section class="projects" aria-label="Liste des projets">
+      <div class="container">
+        <div class="projects__toolbar" data-reveal>
+          <div class="filters" role="group" aria-label="Filtrer les projets">
+            <button class="chip is-active" type="button" data-filter="tous" aria-pressed="true">Tous <span data-count="tous"></span></button>
+            <button class="chip" type="button" data-filter="interieur" aria-pressed="false">Intérieur <span data-count="interieur"></span></button>
+            <button class="chip" type="button" data-filter="exterieur" aria-pressed="false">Extérieur <span data-count="exterieur"></span></button>
+          </div>
+          <div class="view-toggle" role="group" aria-label="Mode d'affichage">
+            <button class="chip chip--square is-active" type="button" data-view="grille" aria-pressed="true">Grille</button>
+            <button class="chip" type="button" data-view="liste" aria-pressed="false">Liste</button>
+          </div>
+        </div>
+
+        <!-- Cartes générées par js/projets.js depuis js/data/projets-data.js -->
+        <div class="projects__list is-grid" id="projects-list"></div>
+
+        <p class="projects__count" aria-live="polite"><strong data-visible>08</strong> / <span data-total>08</span> projets</p>
+
+        <noscript><p>Activez JavaScript pour afficher les projets.</p></noscript>
+      </div>
+    </section>
+
+    <!-- ===================== APPEL À L'ACTION FINAL (commun) ===================== -->
+    <section class="cta-final" data-header="light" aria-labelledby="cta-titre">
+      <div class="cta-final__media media">
+        <img data-img="commun.cta" alt="" loading="lazy" decoding="async">
+      </div>
+      <div class="cta-final__content">
+        <h2 class="cta-final__title" id="cta-titre">Parlons de votre prochain lieu</h2>
+        <a class="btn-sand" href="contact.html">Décrire mon projet</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================== FOOTER (identique sur toutes les pages) ===================== -->
+  <footer class="site-footer" data-header="light">
+    <div class="container container--wide">
+      <div class="site-footer__top">
+        <div class="site-footer__brand">
+          <a class="logo" href="index.html" aria-label="ALTO, retour à l'accueil">
+            <span class="logo__word">alto</span>
+            <span class="logo__tagline">DESIGN SOLUTIONS</span>
+          </a>
+          <p class="site-footer__baseline">Architecture et architecture d’intérieur.<br>Villas et intérieurs d’exception.</p>
+        </div>
+
+        <nav class="site-footer__col" aria-label="Plan du site">
+          <p class="label">Plan du site</p>
+          <ul>
+            <li><a class="link-hover" href="projets.html">Nos projets</a></li>
+            <li><a class="link-hover" href="services.html">Nos services</a></li>
+            <li><a class="link-hover" href="apropos.html">À propos</a></li>
+            <li><a class="link-hover" href="contact.html">Décrire mon projet</a></li>
+          </ul>
+        </nav>
+
+        <div class="site-footer__col">
+          <p class="label">Contact</p>
+          <ul>
+            <li><a class="link-hover" href="mailto:contact@domaine.fr">contact@[domaine].fr</a></li>
+            <li><a class="link-hover" href="tel:+33000000000">+33 [téléphone]</a></li>
+            <li><a class="link-hover" href="https://wa.me/33000000000" target="_blank" rel="noopener">WhatsApp</a></li>
+          </ul>
+        </div>
+
+        <div class="site-footer__col">
+          <p class="label">Suivre ALTO</p>
+          <ul>
+            <li><a class="link-hover" href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram</a></li>
+            <li><a class="link-hover" href="https://www.linkedin.com/" target="_blank" rel="noopener">LinkedIn</a></li>
+            <li><a class="link-hover" href="https://www.youtube.com/" target="_blank" rel="noopener">YouTube</a></li>
+            <li><a class="link-hover" href="https://www.facebook.com/" target="_blank" rel="noopener">Facebook</a></li>
+          </ul>
+        </div>
+
+        <a class="site-footer__whatsapp" href="https://wa.me/33000000000" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4.5 19.5l1.1-3.6A8 8 0 1 1 8.4 18.6z" stroke-linejoin="round"/><path d="M9.2 8.6c.2-.4.5-.4.8-.4l.4.1.8 1.8-.6.8c.4.9 1.2 1.7 2.2 2.2l.8-.6 1.8.8v.4c0 .4-.2.7-.5.9-.6.4-1.4.4-2.1.1a8 8 0 0 1-3.8-3.8c-.3-.7-.3-1.5.2-2.3z" fill="currentColor" stroke="none"/></svg>
+          WhatsApp
+        </a>
+      </div>
+
+      <div class="site-footer__bottom">
+        <p>© <span data-year>2026</span> Alto Design</p>
+        <p class="site-footer__legal">
+          <a href="mentions-legales.html#mentions">Mentions légales</a> ·
+          <a href="mentions-legales.html#confidentialite">Confidentialité</a> ·
+          <a href="#" data-lang="fr" aria-current="true">FR</a> /
+          <a href="#" data-lang="en" aria-disabled="true" title="English version coming soon">EN</a>
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/data/images.js" defer></script>
+  <script src="js/data/projets-data.js" defer></script>
+  <script src="js/main.js" defer></script>
+  <script src="js/projets.js" defer></script>
+  <script src="js/navigation.js" defer></script>
+  <script src="js/animations.js" defer></script>
+</body>
+</html>

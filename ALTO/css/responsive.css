@@ -1,0 +1,516 @@
+/* ==========================================================================
+   ALTO — ADAPTATIONS TABLETTE ET MOBILE
+   Largeurs testées : 1440 · 1280 · 1024 · 768 · 390 · 375
+   Les tailles de texte et les marges sont déjà fluides (variables.css) ;
+   ce fichier réorganise les compositions.
+
+   1. ≤ 1280 px  ordinateur portable
+   2. ≤ 1024 px  tablette paysage
+   3. ≤ 768 px   tablette portrait
+   4. ≤ 600 px   mobile
+   5. ≤ 400 px   petit mobile
+   ========================================================================== */
+
+/* Le menu mobile affiche ses éléments complémentaires (langues) */
+.menu__mobile-only {
+  display: none;
+}
+
+
+/* ==========================================================================
+   1. ORDINATEUR PORTABLE (≤ 1280 px)
+   ========================================================================== */
+@media (max-width: 1280px) {
+  .contact__inner {
+    column-gap: clamp(3rem, 9vw, 8rem);
+  }
+}
+
+
+/* ==========================================================================
+   2. TABLETTE PAYSAGE (≤ 1024 px)
+   ========================================================================== */
+@media (max-width: 1024px) {
+  /* Footer : logo au-dessus des trois colonnes */
+  .site-footer__top {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .site-footer__brand {
+    grid-column: 1 / -1;
+    margin-bottom: var(--space-s);
+  }
+
+  /* Menu : liens puis coordonnées, l'un sous l'autre */
+  .menu__inner {
+    grid-template-columns: 1fr;
+    align-items: start;
+    align-content: space-between;
+  }
+
+  .menu__aside {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: var(--space-l) clamp(2rem, 8vw, 5rem);
+  }
+
+  /* Grille décalée : la colonne d'étiquette se resserre */
+  .offset-grid {
+    grid-template-columns: minmax(0, 0.7fr) minmax(0, 2.8fr);
+  }
+
+  /* Fiche projet : les informations passent sur deux lignes */
+  .project-meta {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    row-gap: 1.25rem;
+  }
+
+  /* Services : image et texte mieux équilibrés */
+  .service,
+  .service--reverse {
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  }
+
+  .service--reverse {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+  }
+
+  /* Étapes : 2 × 2 */
+  .steps__list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: var(--space-xl);
+  }
+
+  /* Formulaire : colonne de présentation plus étroite */
+  .contact__inner {
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  }
+
+  .contact__title {
+    white-space: normal;
+  }
+
+  .row {
+    grid-template-columns: 2.5rem minmax(0, 1.4fr) minmax(0, 1fr) 3.5rem 1.25rem;
+  }
+}
+
+
+/* ==========================================================================
+   3. TABLETTE PORTRAIT (≤ 768 px)
+   ========================================================================== */
+@media (max-width: 768px) {
+  :root {
+    --header-height: 4.5rem;
+  }
+
+  /* ---------- Header : logo à gauche, MENU à droite ----------
+     Les langues et le bouton « Décrire mon projet » passent dans le menu. */
+  .site-header__inner {
+    grid-template-columns: 1fr auto;
+  }
+
+  .site-header__actions {
+    display: none;
+  }
+
+  .menu-toggle {
+    justify-self: end;
+  }
+
+  .menu__mobile-only {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-m);
+    width: 100%;
+  }
+
+  .menu__mobile-only .btn-pill {
+    align-self: flex-start;
+    background: var(--color-sand);
+    color: var(--color-ink);
+  }
+
+  /* ---------- Éléments partagés ---------- */
+  .page-intro__inner,
+  .section-head--split,
+  .offset-grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-s);
+  }
+
+  .page-intro__text {
+    padding-top: 0;
+  }
+
+  .offset-grid__label {
+    padding-top: 0;
+    margin-bottom: 0.5rem;
+  }
+
+  .section-head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
+  }
+
+  .section-head__text {
+    text-align: left;
+  }
+
+  /* ---------- Accueil ---------- */
+  .hero__content {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.25rem;
+  }
+
+  .hero__text {
+    margin-right: 0;
+    padding-bottom: 0;
+  }
+
+  .carousel,
+  .distingue__media {
+    aspect-ratio: 4 / 5;
+  }
+
+  .carousel__caption {
+    right: var(--gutter);
+  }
+
+  .carousel__arrow {
+    top: auto;
+    bottom: 1rem;
+    margin-top: 0;
+    width: 2.75rem;
+    height: 2.75rem;
+  }
+
+  .carousel__arrow svg {
+    width: 1.75rem;
+    height: 1.75rem;
+  }
+
+  .carousel__arrow--prev { left: auto; right: 3.5rem; }
+  .carousel__arrow--next { right: 0.75rem; }
+
+  .carousel__caption {
+    right: 7rem;
+  }
+
+  .faq__inner {
+    grid-template-columns: 1fr;
+    gap: var(--space-m);
+  }
+
+  .faq__answer {
+    padding-right: 2rem;
+  }
+
+  /* ---------- Nos projets : une carte par ligne ---------- */
+  .projects__list.is-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .card,
+  .card--full {
+    aspect-ratio: 4 / 3;
+  }
+
+  .card .card__info,
+  .card--full .card__info {
+    padding: 1.1rem 1.15rem 1.15rem;
+  }
+
+  .card .card__meta,
+  .card--full .card__meta {
+    font-size: 0.6875rem;
+  }
+
+  .card .card__title,
+  .card--full .card__title {
+    font-size: 1.375rem;
+  }
+
+  .card .card__aside,
+  .card--full .card__aside {
+    font-size: 0.75rem;
+  }
+
+  .card .card__aside .icon {
+    width: 0.9rem;
+    height: 0.9rem;
+  }
+
+  /* Vue liste : titre et informations empilés */
+  .row {
+    grid-template-columns: 2rem minmax(0, 1fr) auto;
+    grid-template-areas:
+      "index title arrow"
+      "index meta  year";
+    row-gap: 0.35rem;
+    align-items: baseline;
+    padding-block: 1.35rem;
+  }
+
+  .row__index { grid-area: index; }
+  .row__title { grid-area: title; }
+  .row__meta  { grid-area: meta; }
+  .row__year  { grid-area: year; justify-self: end; }
+  .row .icon  { grid-area: arrow; justify-self: end; }
+
+  .row__thumb {
+    display: none;
+  }
+
+  /* ---------- Fiche projet ---------- */
+  .project-intro__inner {
+    grid-template-columns: 1fr;
+  }
+
+  .project-gallery__full {
+    aspect-ratio: 4 / 3;
+  }
+
+  .project-nav__item {
+    aspect-ratio: 3 / 4;
+  }
+
+  /* ---------- Services : image puis texte ---------- */
+  .service,
+  .service--reverse {
+    grid-template-columns: 1fr;
+    gap: var(--space-m);
+  }
+
+  .service--reverse .service__media {
+    order: 0;
+  }
+
+  .service__text {
+    justify-content: flex-start;
+    gap: 0.75rem;
+  }
+
+  .steps__head {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .steps__head p {
+    padding-top: 0;
+  }
+
+  /* ---------- À propos ---------- */
+  .about-hero {
+    aspect-ratio: 16 / 10;
+  }
+
+  .team__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .figures__list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: var(--space-xl);
+  }
+
+  /* ---------- Formulaire : présentation, formulaire, puis contacts directs ---------- */
+  .contact__inner {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "aside"
+      "form";
+    row-gap: var(--space-xl);
+  }
+
+  .contact__aside {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.8fr);
+    column-gap: var(--space-l);
+    align-items: start;
+  }
+
+  .contact__title,
+  .contact__intro {
+    grid-column: 1;
+  }
+
+  .contact__media {
+    grid-column: 2;
+    grid-row: 1 / span 3;
+    margin-top: 0;
+  }
+
+  .contact__links {
+    grid-column: 1;
+  }
+
+  .contact__form-wrap {
+    padding-top: 0;
+  }
+}
+
+
+/* ==========================================================================
+   4. MOBILE (≤ 600 px)
+   ========================================================================== */
+@media (max-width: 600px) {
+  /* ---------- Footer : 2 colonnes ---------- */
+  .site-footer__top {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .site-footer__whatsapp {
+    justify-self: start;
+  }
+
+  .site-footer__bottom {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  /* ---------- Accueil ---------- */
+  .studio__media {
+    aspect-ratio: 4 / 3;
+  }
+
+  .temoignage__images {
+    grid-template-columns: 1fr 1.4fr;
+    gap: 0.75rem;
+  }
+
+  .temoignage__images .media {
+    height: auto;
+    aspect-ratio: 3 / 4;
+  }
+
+  .temoignage__projet .media {
+    aspect-ratio: auto;
+    height: 100%;
+  }
+
+  .temoignage__projet {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .temoignage__projet .media {
+    flex: 1;
+  }
+
+  .temoignage__images .label {
+    font-size: 0.625rem;
+    letter-spacing: 0.1em;
+  }
+
+  /* ---------- Nos projets ---------- */
+  .projects__toolbar {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
+  }
+
+  .chip {
+    height: 2.75rem; /* cible tactile confortable */
+    padding-inline: 1rem;
+  }
+
+  /* ---------- Fiche projet ---------- */
+  .project-meta {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .project-meta__wide {
+    grid-column: 1 / -1;
+  }
+
+  .project-gallery__pair {
+    grid-template-columns: 1fr;
+  }
+
+  .project-nav {
+    grid-template-columns: 1fr;
+  }
+
+  .project-nav__item {
+    aspect-ratio: 16 / 10;
+  }
+
+  /* ---------- Services ---------- */
+  .steps__list {
+    grid-template-columns: 1fr;
+    row-gap: var(--space-l);
+  }
+
+  /* ---------- À propos ---------- */
+  .team__grid {
+    grid-template-columns: 1fr;
+    row-gap: var(--space-xl);
+  }
+
+  .figures__list {
+    column-gap: var(--space-s);
+  }
+
+  .approche__media {
+    aspect-ratio: 4 / 3;
+  }
+
+  /* ---------- Formulaire ---------- */
+  .contact__aside {
+    display: block;
+  }
+
+  .contact__media {
+    aspect-ratio: 16 / 10;
+    margin-top: var(--space-l);
+  }
+
+  .form__grid {
+    grid-template-columns: 1fr;
+    gap: 2.25rem;
+    margin-bottom: 2.25rem;
+  }
+
+  .field--choices {
+    margin-bottom: 2.25rem;
+  }
+
+  .field__input {
+    font-size: 1rem; /* 16 px minimum : évite le zoom automatique sur iPhone */
+  }
+
+  .form__submit {
+    width: 100%;
+  }
+
+  .form-success__actions {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+
+/* ==========================================================================
+   5. PETIT MOBILE (≤ 400 px)
+   ========================================================================== */
+@media (max-width: 400px) {
+  .lang-switch {
+    gap: 1rem;
+  }
+
+  .row {
+    grid-template-columns: 1.5rem minmax(0, 1fr) auto;
+    column-gap: 0.75rem;
+  }
+
+  .figures__value {
+    font-size: 2.75rem;
+  }
+
+  .site-footer__top {
+    column-gap: var(--space-s);
+  }
+}

@@ -1,0 +1,120 @@
+# ALTO — Site du studio d'architecture
+
+Site vitrine front-end du studio ALTO, intégré à partir des maquettes Figma (desktop 1440 px), en **HTML5, CSS3 et JavaScript vanilla**. Aucun framework, aucune bibliothèque, aucune étape de compilation.
+
+## Lancer le site en local
+
+1. Ouvrir le dossier `ALTO` dans VS Code.
+2. Installer l'extension **Live Server** si besoin.
+3. Clic droit sur `index.html` → **Open with Live Server**.
+
+Une connexion internet est nécessaire pour afficher les photos provisoires (hébergées sur Unsplash). Tout le reste (polices comprises) est local.
+
+## Pages
+
+| Fichier | Page | Contenu |
+|---|---|---|
+| `index.html` | Accueil | Hero, Le studio, carrousel de projets, témoignage, Ce qui nous distingue, Questions, CTA |
+| `projets.html` | Nos projets | Filtres Tous / Intérieur / Extérieur, vue Grille (2 + 1) ou Liste, compteur |
+| `projet-detail.html` | Fiche projet | Une seule page pour tous les projets : `projet-detail.html?id=villa-pinede` |
+| `services.html` | Nos services | 4 prestations en alternance image / texte, Quatre étapes |
+| `apropos.html` | À propos | Visuel, Regard, Deux regards, chiffres clés, Approche (onglets) |
+| `contact.html` | Décrire mon projet | Formulaire complet avec validation et envoi simulé |
+| `mentions-legales.html` | Mentions légales | Ajoutée pour les liens du footer et du formulaire |
+
+## Organisation des fichiers
+
+```
+ALTO/
+├── *.html                    les 7 pages
+├── assets/
+│   ├── fonts/                Sora (titres), Inter (textes), Jost (logo) — woff2
+│   ├── icons/favicon.svg
+│   └── images/               emplacement prévu pour les vraies photos du studio
+├── css/                      chargés dans cet ordre :
+│   ├── variables.css     ★   couleurs, polices, tailles, espacements, durées
+│   ├── base.css              remise à zéro, typographie, utilitaires, accessibilité
+│   ├── components.css        logo, header, menu, boutons, CTA final, footer
+│   ├── pages.css             styles de chaque page (sections numérotées)
+│   ├── animations.css        apparitions, révélation des images, reduced-motion
+│   └── responsive.css        tablette et mobile (1280 · 1024 · 768 · 600 · 400)
+└── js/
+    ├── data/images.js    ★   toutes les images des pages
+    ├── data/projets-data.js ★ les 8 projets (textes, chiffres, photos)
+    ├── main.js               chargement des images (tailles adaptées), année du footer
+    ├── navigation.js         menu plein écran, couleur du header au défilement
+    ├── animations.js         apparitions au défilement (IntersectionObserver)
+    ├── carousel.js           carrousel de l'accueil
+    ├── cursor.js             disque « Explorer » qui suit la souris
+    ├── projets.js            filtres, grille / liste
+    ├── projet-detail.js      remplissage de la fiche selon ?id=
+    ├── apropos.js            onglets « Approche », chiffres animés
+    └── formulaire.js         validation et envoi simulé
+```
+
+Les fichiers ★ sont ceux à modifier pour changer le contenu sans toucher à la structure.
+
+## Modifier le site
+
+| Je veux… | Où |
+|---|---|
+| Changer une couleur, une police, un espacement | `css/variables.css` |
+| Remplacer une image d'une page | `js/data/images.js` |
+| Modifier ou ajouter un projet | `js/data/projets-data.js` (copier un bloc `{ … }`) |
+| Choisir les projets du carrousel d'accueil | `enAvant: true` dans `projets-data.js` |
+| Modifier le header, le menu ou le footer | ils sont recopiés dans chaque page : **Rechercher / Remplacer dans tous les fichiers** (Ctrl + Maj + H) |
+| Mettre l'e-mail, le téléphone, WhatsApp | rechercher `domaine.fr`, `+33000000000` et `wa.me/33000000000` dans tous les fichiers |
+| Changer les textes des pages | directement dans les fichiers HTML |
+
+### Les images
+Une image ne contient pas directement son adresse :
+
+```html
+<img data-img="accueil.hero" alt="Villa contemporaine et sa piscine à l'heure dorée">
+```
+
+`main.js` va chercher `IMAGES.accueil.hero` dans `js/data/images.js`. Pour les photos Unsplash, il propose automatiquement plusieurs tailles au navigateur (`srcset`), qui charge la plus légère adaptée à l'écran. Pour une photo locale, écrire simplement :
+
+```js
+hero: "assets/images/accueil-hero.jpg",
+```
+
+Conseil : exporter les photos en JPEG ou WebP, 2200 px de large maximum, 300 à 500 Ko.
+
+### Le header
+Il reste **transparent** en permanence. Les sections sombres portent l'attribut `data-header="light"` : quand l'une d'elles passe sous le header, son texte devient blanc. Pour une nouvelle section sombre, il suffit d'ajouter cet attribut.
+
+### Les animations
+Ajouter `data-reveal` à un élément le fait apparaître en fondu au défilement ; `data-reveal="image"` dévoile une image ; `data-reveal-delay="150"` décale l'apparition. Avec la préférence système « réduire les animations », tout s'affiche directement.
+
+## Fonctionnalités
+
+- Navigation complète : menu plein écran (souris, clavier, Échap), logo vers l'accueil, liens du footer, boutons d'appel à l'action.
+- Header transparent dont la couleur s'adapte à la section située dessous.
+- Carrousel de projets : flèches, clavier, glissement du doigt sur mobile.
+- Curseur « Explorer » au survol des grandes images (souris uniquement).
+- Filtres et vue Grille / Liste, mémorisés dans l'adresse (`?filtre=interieur&vue=liste`).
+- Fiche projet dynamique avec projet précédent / suivant en boucle.
+- Onglets accessibles au clavier, chiffres clés animés.
+- Formulaire : champs obligatoires, formats (e-mail, téléphone, surface), messages d'erreur sous chaque champ, focus sur la première erreur, état de chargement, confirmation personnalisée. **Aucune donnée n'est envoyée.**
+- Responsive de 1440 à 375 px, sans débordement horizontal.
+- Accessibilité : HTML sémantique, lien « Aller au contenu », focus visibles, textes alternatifs, `aria-pressed`, `aria-expanded`, `aria-live`, onglets ARIA, cibles tactiles ≥ 44 px, `prefers-reduced-motion`.
+- Performances : polices locales préchargées, images en `loading="lazy"` et `srcset`, aucune dépendance externe en JavaScript.
+
+## Choix d'intégration à connaître
+
+- **Polices** : les polices d'origine n'étant pas fournies, les équivalents libres les plus proches sont utilisés : Sora (même « l » à queue), Inter, Jost pour le logo. Remplacer le logo par le fichier SVG officiel dès qu'il est disponible.
+- **Fond crème** sur toutes les pages, **footer** unifié sur le modèle de l'Accueil.
+- **FAQ** : les questions « Lorem ipsum » ont été remplacées par de vraies questions correspondant aux réponses de la maquette ; la première est ouverte.
+- **Services** : « cinq métiers » est devenu « quatre métiers » (4 prestations présentées).
+- **Type de projet** : le chevron de la maquette affiche trois types supplémentaires.
+- **Langues** : FR · EN · AR sont affichées comme dans la maquette ; EN et AR ne sont pas encore traduites.
+- **Contenus provisoires** : textes entre crochets, coordonnées, projets 5 à 8 (Loft Vauban, Mas des Oliviers, Penthouse Croisette, Villa Roche Blanche) et toutes les photos.
+
+## Future phase Back-End
+
+- **Projets** : remplacer `js/data/projets-data.js` par un appel à une API ou un CMS renvoyant le même format (`id`, `titre`, `categorie`, `images`…). Les pages n'ont pas à changer.
+- **Formulaire** : dans `js/formulaire.js`, remplacer le contenu de la fonction `envoyerDemande()` par l'appel `fetch()` indiqué en commentaire. Prévoir côté serveur : validation, protection anti-spam (champ piège ou captcha), envoi des e-mails (accusé de réception au client et notification au studio), stockage conforme au RGPD.
+- **Prise de rendez-vous** : le lien « Prendre rendez-vous directement » ouvre un e-mail ; il pourra pointer vers un outil d'agenda en ligne.
+- **Langues** : traductions EN et AR (l'arabe demande `dir="rtl"` et une mise en page miroir).
+- **Mentions légales** : à compléter avec les informations du studio.

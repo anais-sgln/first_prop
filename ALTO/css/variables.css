@@ -1,0 +1,103 @@
+/* ==========================================================================
+   ALTO — VARIABLES GLOBALES
+   --------------------------------------------------------------------------
+   C'est ici que se trouve toute l'identité visuelle du site.
+   Modifier une valeur ici la change partout.
+   Valeurs relevées sur les maquettes Figma (format 1440 px).
+   ========================================================================== */
+
+/* ---------- Polices (hébergées localement dans assets/fonts) ----------
+   Sora   : titres (la plus proche de la police des maquettes : « l » à queue)
+   Inter  : textes courants, étiquettes, boutons
+   Jost   : uniquement pour le logo « alto » (style Futura)               */
+@font-face {
+  font-family: "Sora";
+  src: url("../assets/fonts/sora-variable.woff2") format("woff2");
+  font-weight: 100 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Inter";
+  src: url("../assets/fonts/inter-variable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Jost";
+  src: url("../assets/fonts/jost-logo.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: block;
+}
+
+:root {
+  /* ---------- Couleurs ---------- */
+  --color-cream: #fefcf8;        /* fond de toutes les pages            */
+  --color-sand: #ddccae;         /* bouton CTA, textes clairs du footer */
+  --color-sand-muted: #c8b69b;   /* textes secondaires sur fond brun    */
+  --color-chocolate: #381d14;    /* footer, boutons actifs, mots accent */
+  --color-chocolate-soft: #4d3327;
+  --color-ink: #0a0a0a;          /* titres                              */
+  --color-text: #5f5f5d;         /* texte courant                       */
+  --color-text-light: #8a8986;   /* légendes, aides                     */
+  --color-line: #e5e0db;         /* séparateurs fins                    */
+  --color-line-strong: #8f8b86;  /* soulignement des champs             */
+  --color-white: #ffffff;
+  --color-error: #b3261e;        /* erreurs de formulaire               */
+  --color-placeholder: #e9e1d3;  /* fond des images pendant le chargement */
+
+  /* ---------- Typographie ---------- */
+  --font-heading: "Sora", "Helvetica Neue", Arial, sans-serif;
+  --font-body: "Inter", "Helvetica Neue", Arial, sans-serif;
+  --font-logo: "Jost", "Futura", "Century Gothic", sans-serif;
+
+  /* Tailles fluides : clamp(min mobile, valeur fluide, max desktop 1440) */
+  --fs-display: clamp(2.75rem, 1.6rem + 4.6vw, 5.25rem);  /* « Nos projets », « Maison Horizon » ≈ 84px */
+  --fs-h1: clamp(2.25rem, 1.5rem + 3vw, 3.75rem);         /* titre du hero ≈ 60px */
+  --fs-h2: clamp(1.875rem, 1.3rem + 2.2vw, 3rem);         /* titres de section ≈ 48px */
+  --fs-h3: clamp(1.5rem, 1.2rem + 1.2vw, 2.25rem);        /* « Parlons de votre prochain lieu » */
+  --fs-h4: clamp(1.25rem, 1.1rem + 0.5vw, 1.625rem);      /* questions, étapes ≈ 26px */
+  --fs-lead: clamp(1.0625rem, 1rem + 0.3vw, 1.25rem);     /* introductions ≈ 20px */
+  --fs-body: 1.0625rem;                                    /* 17px */
+  --fs-small: 0.9375rem;                                   /* 15px */
+  --fs-xs: 0.8125rem;                                      /* 13px */
+  --fs-label: 0.75rem;                                     /* 12px, étiquettes en capitales */
+
+  --fw-regular: 400;
+  --fw-medium: 500;
+  --fw-semibold: 600;
+
+  --lh-tight: 1.04;     /* grands titres */
+  --lh-heading: 1.12;
+  --lh-body: 1.7;
+
+  --ls-heading: -0.035em;  /* les titres Sora sont légèrement resserrés */
+  --ls-label: 0.16em;      /* étiquettes en capitales espacées          */
+
+  /* ---------- Espacements ---------- */
+  --gutter: clamp(1.25rem, 0.6rem + 2.6vw, 2.5rem);   /* marges latérales : 40px en desktop */
+  --gutter-wide: clamp(1.25rem, -0.2rem + 5.4vw, 4rem); /* marges larges : 64px (hero, footer) */
+  --container-max: 1440px;
+
+  --space-2xs: 0.5rem;
+  --space-xs: 0.75rem;
+  --space-s: 1rem;
+  --space-m: 1.5rem;
+  --space-l: 2.5rem;
+  --space-xl: clamp(3rem, 2rem + 4vw, 5rem);
+  --space-section: clamp(5rem, 3rem + 8vw, 10rem);   /* respiration entre sections ≈ 160px */
+
+  /* ---------- Éléments récurrents ---------- */
+  --header-height: 5.75rem;       /* ≈ 92px */
+  --radius-pill: 999px;
+  --border-thin: 1px solid currentColor;
+
+  /* ---------- Mouvements ---------- */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);   /* sortie douce, sans rebond */
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --duration-fast: 0.25s;
+  --duration-base: 0.45s;
+  --duration-slow: 0.9s;
+
+  --z-header: 100;
+  --z-menu: 90;
+}
