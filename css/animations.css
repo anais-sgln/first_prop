@@ -1,22 +1,89 @@
 /* ==========================================================================
    ALTO — ANIMATIONS
-   Principe : sobres, rapides, jamais répétitives ni permanentes.
-   1. Apparition au défilement (js/animations.js)
-   2. Révélation des images
-   3. Ouverture de page (hero)
-   4. Apparition des images au chargement
-   5. Préférence « réduire les animations »
+   Langage de mouvement : « le trait et la lumière ».
+   Les lignes se tracent, les images s'ouvrent comme une baie,
+   les textes se posent. Mouvements lents, sans rebond, une seule courbe.
+   Durées et courbes : css/variables.css (rubrique « Mouvements »).
+
+   1. Transitions entre les pages
+   2. Arrivée : header
+   3. Apparition au défilement      [data-reveal]
+   4. Titres ligne par ligne        [data-reveal="lines"]
+   5. Images                        [data-reveal="image"] / [data-reveal="frame"]
+   6. Trait de construction         (FAQ, liste des projets)
+   7. Ouverture des grandes photos de haut de page
+   8. Parallaxe                     [data-parallax]
+   9. Apparition des images au chargement
+   10. Écrans tactiles et mobiles
+   11. Préférence « réduire les animations »
+
    Les éléments ne sont masqués que si JavaScript fonctionne
    (classe .js ajoutée sur <html> dans le <head>).
+   Pilotage : js/animations.js
    ========================================================================== */
 
-/* ---------- 1. Fondu + léger mouvement vertical ---------- */
+/* ---------- 1. Transitions entre les pages ----------
+   Fondu enchaîné natif du navigateur (View Transitions).
+   Aucun délai ajouté, aucun clic bloqué. Le header reste en place
+   pendant le changement de page. Sans prise en charge (Firefox…),
+   la navigation reste classique.                                     */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+
+  .site-header {
+    view-transition-name: site-header;
+  }
+
+  ::view-transition-group(root),
+  ::view-transition-group(site-header) {
+    animation-duration: 0.45s;
+    animation-timing-function: var(--ease-out);
+  }
+
+  ::view-transition-old(root) {
+    animation: vt-fade-out 0.3s var(--ease-in-out) both;
+  }
+
+  ::view-transition-new(root) {
+    animation: vt-fade-in 0.45s var(--ease-out) both;
+  }
+}
+
+@keyframes vt-fade-out { to   { opacity: 0; } }
+@keyframes vt-fade-in  { from { opacity: 0; } }
+
+/* ---------- 2. Arrivée : le header descend en douceur ----------
+   Joué une seule fois par visite : d'une page à l'autre,
+   le header ne bouge plus (classe .is-return posée dans le <head>). */
+.js:not(.is-return) .site-header__logo,
+.js:not(.is-return) .menu-toggle,
+.js:not(.is-return) .site-header__actions {
+  opacity: 0;
+  transform: translateY(-0.5rem);
+  transition:
+    opacity var(--motion-text) var(--ease-out),
+    transform var(--motion-text) var(--ease-out);
+}
+
+.js:not(.is-return) .menu-toggle          { transition-delay: var(--stagger); }
+.js:not(.is-return) .site-header__actions { transition-delay: calc(var(--stagger) * 2); }
+
+.js.is-ready:not(.is-return) .site-header__logo,
+.js.is-ready:not(.is-return) .menu-toggle,
+.js.is-ready:not(.is-return) .site-header__actions {
+  opacity: 1;
+  transform: none;
+}
+
+/* ---------- 3. Fondu + léger mouvement vertical ---------- */
 .js [data-reveal] {
   opacity: 0;
-  transform: translateY(1.75rem);
+  transform: translateY(var(--rise));
   transition:
-    opacity var(--duration-slow) var(--ease-out),
-    transform var(--duration-slow) var(--ease-out);
+    opacity var(--motion-text) var(--ease-out),
+    transform var(--motion-text) var(--ease-out);
   transition-delay: calc(var(--reveal-delay, 0) * 1ms);
 }
 
@@ -25,87 +92,221 @@
   transform: none;
 }
 
-/* ---------- 2. Images : dévoilement du bas vers le haut ---------- */
+/* ---------- 4. Titres : chaque ligne sort d'un masque ----------
+   js/animations.js découpe le titre en mots (.line-mask > .line-word)
+   et donne à chacun le numéro de sa ligne (--line). Toute la ligne
+   se lève ensemble ; les lignes suivantes suivent avec un léger décalage.
+   À la fin, le titre retrouve son HTML d'origine.                      */
+.js [data-reveal="lines"] {
+  opacity: 1;
+  transform: none;
+  transition: none;
+}
+
+/* Masqué seulement le temps du découpage */
+.js [data-reveal="lines"]:not(.is-split):not(.is-visible) {
+  opacity: 0;
+}
+
+.line-mask {
+  display: inline-block;
+  /* Le masque déborde un peu : accents et jambages ne sont jamais coupés */
+  clip-path: inset(-0.3em -0.2em -0.14em -0.2em);
+}
+
+.line-word {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(120%);
+  transition:
+    transform calc(var(--motion-text) + 0.2s) var(--ease-out),
+    opacity calc(var(--motion-text) * 0.6) ease;
+  transition-delay: calc(var(--reveal-delay, 0) * 1ms + var(--line, 0) * var(--stagger) * 1.4);
+}
+
+.is-visible .line-word {
+  opacity: 1;
+  transform: none;
+}
+
+/* Le bouton du bloc final suit son titre. Une animation est utilisée
+   (et non une transition) pour laisser intactes celles du survol.  */
+.js .cta-final__title[data-reveal]:not(.is-visible) + .btn-sand {
+  opacity: 0;
+}
+
+.cta-final__title.is-visible + .btn-sand {
+  animation: fade-rise var(--motion-text) var(--ease-out) 0.45s both;
+}
+
+@keyframes fade-rise {
+  from {
+    opacity: 0;
+    translate: 0 var(--rise);
+  }
+}
+
+/* ---------- 5. Images ----------
+   Trois réglages indépendants sur chaque photo :
+   - scale     → léger dézoom pendant la révélation (ci-dessous)
+   - transform → zoom au survol (pages.css)
+   - translate → parallaxe (section 8)                                  */
+
+/* image : la photo se dévoile du bas vers le haut */
 .js [data-reveal="image"] {
   opacity: 1;
   transform: none;
-  clip-path: inset(12% 0 0 0);
-  transition: clip-path 1.2s var(--ease-out);
+  clip-path: inset(14% 0 0 0);
+  transition: clip-path var(--motion-image) var(--ease-mask);
   transition-delay: calc(var(--reveal-delay, 0) * 1ms);
+  --img-reveal-duration: 1.7s;
 }
 
-.js [data-reveal="image"] img {
-  transform: scale(1.08);
-  transition: transform 1.6s var(--ease-out);
+/* frame : le cadre s'ouvre sur les quatre côtés, comme une baie
+   (grandes photos uniquement) */
+.js [data-reveal="frame"] {
+  opacity: 1;
+  transform: none;
+  clip-path: inset(var(--frame-inset-y, 7%) var(--frame-inset-x, 6%));
+  transition: clip-path calc(var(--motion-image) + 0.2s) var(--ease-mask);
   transition-delay: calc(var(--reveal-delay, 0) * 1ms);
+  --img-reveal-duration: 2.2s;
 }
 
-.js [data-reveal="image"].is-visible {
+.js [data-reveal="image"] img,
+.js [data-reveal="frame"] img {
+  scale: 1.1;
+  /* opacité, zoom au survol, puis dézoom de révélation (seul retardé) */
+  transition-delay: 0s, 0s, calc(var(--reveal-delay, 0) * 1ms);
+}
+
+.js [data-reveal="frame"] img {
+  scale: 1.14;
+}
+
+.js [data-reveal="image"].is-visible,
+.js [data-reveal="frame"].is-visible {
   clip-path: inset(0 0 0 0);
 }
 
-.js [data-reveal="image"].is-visible img {
+.js [data-reveal="image"].is-visible img,
+.js [data-reveal="frame"].is-visible img {
+  scale: 1;
+}
+
+/* ---------- 6. Trait de construction ----------
+   Les filets existants se tracent de gauche à droite à l'apparition,
+   comme un trait de crayon. Même couleur, même épaisseur qu'avant.   */
+.js .faq__item[data-reveal],
+.js .row[data-reveal] {
+  border-bottom-color: transparent;
+  background-image: linear-gradient(var(--color-line), var(--color-line));
+  background-repeat: no-repeat;
+  background-origin: border-box;
+  background-position: 0 100%;
+  background-size: 0% 1px;
+  transition:
+    opacity var(--motion-text) var(--ease-out),
+    transform var(--motion-text) var(--ease-out),
+    background-size 1.4s var(--ease-mask);
+  transition-delay: calc(var(--reveal-delay, 0) * 1ms);
+}
+
+.js .faq__item[data-reveal]:last-child {
+  background-image: none;
+}
+
+.js .faq__item[data-reveal].is-visible,
+.js .row[data-reveal].is-visible {
+  background-size: 100% 1px;
+}
+
+/* ---------- 7. Ouverture des grandes photos de haut de page ----------
+   Accueil et fiche projet : le cadre s'ouvre, la photo se pose
+   lentement (dézoom), puis le texte d'accompagnement apparaît.        */
+.js .hero__media,
+.js .project-hero__media {
+  clip-path: inset(3%);
+  transition: clip-path calc(var(--motion-image) + 0.2s) var(--ease-mask);
+  --img-zoom-duration: var(--motion-ambient);
+}
+
+.is-ready .hero__media,
+.is-ready .project-hero__media {
+  clip-path: inset(0);
+}
+
+.js .hero__media img,
+.js .project-hero__media img {
+  transform: scale(1.1);
+}
+
+/* Le dézoom démarre quand la photo est réellement chargée */
+.is-ready .hero__media img.is-loaded,
+.is-ready .project-hero__media img.is-loaded {
   transform: scale(1);
 }
 
-/* Le zoom au survol reprend la main une fois l'image révélée */
-.js .card[data-reveal="image"].is-visible:hover img,
-.js .distingue__media.is-visible:hover img {
-  transform: scale(1.04);
-  transition-delay: 0s;
-}
-
-/* ---------- 3. Ouverture de page ---------- */
-.js .hero__title,
 .js .hero__text,
-.js .project-hero__title,
 .js .project-meta > div {
   opacity: 0;
-  transform: translateY(1.5rem);
-  transition: opacity 1.1s var(--ease-out), transform 1.1s var(--ease-out);
+  transform: translateY(var(--rise));
+  transition:
+    opacity var(--motion-text) var(--ease-out),
+    transform var(--motion-text) var(--ease-out);
 }
 
-.js .hero__text           { transition-delay: 0.25s; }
-.js .project-meta > div   { transition-delay: calc(0.3s + var(--i, 0) * 0.06s); }
+.js .hero__text           { transition-delay: 0.55s; }
+.js .project-meta > div   { transition-delay: calc(0.45s + var(--i, 0) * var(--stagger)); }
 .js .project-meta > div:nth-child(2) { --i: 1; }
 .js .project-meta > div:nth-child(3) { --i: 2; }
 .js .project-meta > div:nth-child(4) { --i: 3; }
 .js .project-meta > div:nth-child(5) { --i: 4; }
 
-.is-ready .hero__title,
 .is-ready .hero__text,
-.is-ready .project-hero__title,
 .is-ready .project-meta > div {
   opacity: 1;
   transform: none;
 }
 
-/* La photo du hero se pose doucement (léger dézoom) */
-.js .hero__media img,
-.js .project-hero__media img,
-.js .about-hero img {
-  transform: scale(1.06);
-  transition: transform 2.2s var(--ease-out), opacity 1s ease;
+/* ---------- 8. Parallaxe ----------
+   Trois endroits seulement : photo d'ouverture (accueil, fiche projet),
+   photos pleine largeur de la fiche projet, bloc d'appel final.
+   Souris uniquement (classe .has-parallax posée par js/animations.js).
+   La photo est très légèrement agrandie pour ne jamais laisser de vide. */
+.has-parallax [data-parallax] img {
+  translate: 0 var(--parallax-y, 0px);
 }
 
-.is-ready .hero__media img,
-.is-ready .project-hero__media img,
-.is-ready .about-hero img {
-  transform: scale(1);
+.has-parallax [data-parallax="inside"] img {
+  transform: scale(1.09);
 }
 
-/* ---------- 4. Les images apparaissent en fondu une fois chargées ---------- */
+/* ---------- 9. Les images apparaissent en fondu une fois chargées ---------- */
 .js .media img {
   opacity: 0;
 }
 
 .js .media img.is-loaded {
   opacity: 1;
-  transition-property: opacity, transform;
-  transition-duration: 0.8s, 1.6s;
+  transition-property: opacity, transform, scale;
+  transition-duration: 0.8s, var(--img-zoom-duration, 1.1s), var(--img-reveal-duration, 1.7s);
+  transition-timing-function: ease, var(--ease-out), var(--ease-out);
 }
 
-/* ---------- 5. Préférence « réduire les animations » ----------
+/* ---------- 10. Écrans tactiles et mobiles : mouvements plus courts ---------- */
+@media (hover: none), (max-width: 768px) {
+  :root {
+    --rise: 1rem;
+  }
+
+  .js [data-reveal="frame"] {
+    --frame-inset-y: 4%;
+    --frame-inset-x: 3%;
+  }
+}
+
+/* ---------- 11. Préférence « réduire les animations » ----------
    Tout s'affiche immédiatement, sans mouvement.                     */
 @media (prefers-reduced-motion: reduce) {
   html {
@@ -117,25 +318,40 @@
   *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
+    animation-delay: 0ms !important;
     transition-duration: 0.01ms !important;
     transition-delay: 0ms !important;
   }
 
   .js [data-reveal],
+  .js [data-reveal="lines"],
   .js [data-reveal="image"],
-  .js .hero__title,
+  .js [data-reveal="frame"],
   .js .hero__text,
-  .js .project-hero__title,
-  .js .project-meta > div {
+  .js .project-meta > div,
+  .js:not(.is-return) .site-header__logo,
+  .js:not(.is-return) .menu-toggle,
+  .js:not(.is-return) .site-header__actions {
     opacity: 1;
     transform: none;
     clip-path: none;
   }
 
+  .js .hero__media,
+  .js .project-hero__media {
+    clip-path: none;
+  }
+
   .js [data-reveal="image"] img,
+  .js [data-reveal="frame"] img,
   .js .hero__media img,
-  .js .project-hero__media img,
-  .js .about-hero img {
+  .js .project-hero__media img {
     transform: none;
+    scale: none;
+  }
+
+  .js .faq__item[data-reveal],
+  .js .row[data-reveal] {
+    background-size: 100% 1px;
   }
 }

@@ -20,8 +20,9 @@
   <link rel="stylesheet" href="css/animations.css">
   <link rel="stylesheet" href="css/responsive.css">
 
-  <!-- Indique au CSS que JavaScript est actif (pour les animations) -->
-  <script>document.documentElement.classList.add("js");</script>
+  <!-- Indique au CSS que JavaScript est actif (pour les animations).
+       « is-return » : le header ne rejoue son entrée qu’à la première page visitée -->
+  <script>document.documentElement.classList.add("js");try{if(sessionStorage.getItem("alto-visit"))document.documentElement.classList.add("is-return");else sessionStorage.setItem("alto-visit","1")}catch(e){}</script>
 </head>
 <body class="page-projet">
   <a class="skip-link" href="#contenu">Aller au contenu</a>
@@ -85,11 +86,11 @@
 
     <!-- ===== 1. HERO + informations ===== -->
     <section class="project-hero" data-header="light">
-      <div class="project-hero__media media">
+      <div class="project-hero__media media" data-parallax="hero">
         <img data-field="couverture" alt="" fetchpriority="high" data-sizes="100vw">
       </div>
       <div class="project-hero__content container container--wide">
-        <h1 class="display project-hero__title" data-field="titre">Maison Horizon</h1>
+        <h1 class="display project-hero__title" data-field="titre" data-reveal="lines" data-reveal-delay="250">Maison Horizon</h1>
         <dl class="project-meta">
           <div><dt class="label">Lieu</dt><dd data-field="lieu">Saint-Tropez</dd></div>
           <div><dt class="label">Année</dt><dd data-field="annee">2025</dd></div>
@@ -103,8 +104,8 @@
     <!-- ===== 2. INTRODUCTION ===== -->
     <section class="project-intro">
       <div class="container container--wide project-intro__inner">
-        <h2 class="h2" data-field="titreIntro" data-reveal>Une maison tournée vers <span class="accent">la lumière du soir</span></h2>
-        <div class="project-intro__text" data-reveal data-reveal-delay="120">
+        <h2 class="h2" data-field="titreIntro" data-reveal="lines">Une maison tournée vers <span class="accent">la lumière du soir</span></h2>
+        <div class="project-intro__text" data-reveal>
           <p class="project-intro__lead" data-field="texte"></p>
           <p data-field="texteSecondaire"></p>
         </div>
@@ -113,14 +114,14 @@
 
     <!-- ===== 3. GALERIE : pleine largeur · deux photos · pleine largeur ===== -->
     <section class="project-gallery" aria-label="Photographies du projet">
-      <figure class="project-gallery__full media" data-header="light" data-reveal="image">
+      <figure class="project-gallery__full media" data-header="light" data-reveal="frame" data-parallax="inside">
         <img data-gallery="0" alt="" loading="lazy" data-sizes="100vw">
       </figure>
       <div class="project-gallery__pair container container--wide">
         <figure class="media" data-reveal="image"><img data-gallery="1" alt="" loading="lazy" data-sizes="(min-width: 769px) 45vw, 100vw"></figure>
-        <figure class="media" data-reveal="image" data-reveal-delay="120"><img data-gallery="2" alt="" loading="lazy" data-sizes="(min-width: 769px) 45vw, 100vw"></figure>
+        <figure class="media" data-reveal="image"><img data-gallery="2" alt="" loading="lazy" data-sizes="(min-width: 769px) 45vw, 100vw"></figure>
       </div>
-      <figure class="project-gallery__full media" data-header="light" data-reveal="image">
+      <figure class="project-gallery__full media" data-header="light" data-reveal="frame" data-parallax="inside">
         <img data-gallery="3" alt="" loading="lazy" data-sizes="100vw">
       </figure>
     </section>
@@ -139,11 +140,11 @@
 
     <!-- ===================== APPEL À L'ACTION FINAL (commun) ===================== -->
     <section class="cta-final" data-header="light" aria-labelledby="cta-titre">
-      <div class="cta-final__media media">
+      <div class="cta-final__media media" data-parallax="inside">
         <img data-img="commun.cta" alt="" loading="lazy" decoding="async">
       </div>
       <div class="cta-final__content">
-        <h2 class="cta-final__title" id="cta-titre">Parlons de votre prochain lieu</h2>
+        <h2 class="cta-final__title" id="cta-titre" data-reveal="lines">Parlons de votre prochain lieu</h2>
         <a class="btn-sand" href="contact.html">Décrire mon projet</a>
       </div>
     </section>

@@ -20,8 +20,9 @@
   <link rel="stylesheet" href="css/animations.css">
   <link rel="stylesheet" href="css/responsive.css">
 
-  <!-- Indique au CSS que JavaScript est actif (pour les animations) -->
-  <script>document.documentElement.classList.add("js");</script>
+  <!-- Indique au CSS que JavaScript est actif (pour les animations).
+       « is-return » : le header ne rejoue son entrée qu’à la première page visitée -->
+  <script>document.documentElement.classList.add("js");try{if(sessionStorage.getItem("alto-visit"))document.documentElement.classList.add("is-return");else sessionStorage.setItem("alto-visit","1")}catch(e){}</script>
 </head>
 <body class="page-accueil">
   <a class="skip-link" href="#contenu">Aller au contenu</a>
@@ -85,11 +86,11 @@
 
     <!-- ===== 1. HERO ===== -->
     <section class="hero" data-header="light">
-      <div class="hero__media media">
+      <div class="hero__media media" data-parallax="hero">
         <img data-img="accueil.hero" alt="Villa contemporaine et sa piscine à l'heure dorée" fetchpriority="high" data-sizes="100vw">
       </div>
       <div class="hero__content container container--wide">
-        <h1 class="hero__title">L’art d’habiter,<br>pensé sur mesure</h1>
+        <h1 class="hero__title" data-reveal="lines" data-reveal-delay="200">L’art d’habiter,<br>pensé sur mesure</h1>
         <p class="hero__text">Villas et intérieurs d’exception sur la Côte d’Azur et en Provence.</p>
       </div>
     </section>
@@ -99,8 +100,8 @@
       <div class="container offset-grid">
         <p class="label offset-grid__label" data-reveal>Le studio</p>
         <div class="offset-grid__content">
-          <h2 class="h2 studio__title" id="studio-titre" data-reveal>Nous dessinons des lieux calmes, lumineux et profondément personnels.</h2>
-          <p class="studio__text" data-reveal data-reveal-delay="100">De la première esquisse à la remise des clés, une seule équipe conçoit l’architecture, l’intérieur et la décoration de votre maison.</p>
+          <h2 class="h2 studio__title" id="studio-titre" data-reveal="lines">Nous dessinons des lieux calmes, lumineux et profondément personnels.</h2>
+          <p class="studio__text" data-reveal>De la première esquisse à la remise des clés, une seule équipe conçoit l’architecture, l’intérieur et la décoration de votre maison.</p>
           <div class="studio__media media" data-reveal="image">
             <img data-img="accueil.studio" alt="Architecte dessinant un plan au crayon sur une table en bois" loading="lazy" data-sizes="(min-width: 769px) 70vw, 100vw">
           </div>
@@ -112,14 +113,14 @@
     <!-- ===== 3. LAISSER LA PLACE À L'IMAGE (carrousel des projets) ===== -->
     <section class="selection" aria-labelledby="selection-titre">
       <div class="container">
-        <div class="section-head" data-reveal>
-          <h2 class="h2" id="selection-titre">Laisser la place à l’image</h2>
-          <p class="section-head__text">Une sélection de maisons et d’intérieurs livrés récemment.</p>
+        <div class="section-head">
+          <h2 class="h2" id="selection-titre" data-reveal="lines">Laisser la place à l’image</h2>
+          <p class="section-head__text" data-reveal>Une sélection de maisons et d’intérieurs livrés récemment.</p>
         </div>
 
         <!-- Les diapositives sont générées par js/carousel.js
              à partir des projets « enAvant » de js/data/projets-data.js -->
-        <div class="carousel" data-carousel data-header="light" aria-roledescription="carrousel" aria-label="Projets récents" data-reveal="image">
+        <div class="carousel" data-carousel data-header="light" aria-roledescription="carrousel" aria-label="Projets récents" data-reveal="frame">
           <div class="carousel__track" data-cursor="Explorer"></div>
           <button class="carousel__arrow carousel__arrow--prev" type="button" aria-label="Projet précédent"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4l-8 8 8 8" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button>
           <button class="carousel__arrow carousel__arrow--next" type="button" aria-label="Projet suivant"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4l8 8-8 8" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button>
@@ -142,7 +143,7 @@
               <div class="media"><img data-img="accueil.temoignagePortrait" alt="Portrait d'un client souriant" loading="lazy" data-sizes="240px"></div>
               <figcaption class="label">Client</figcaption>
             </figure>
-            <a class="temoignage__projet" href="projet-detail.html?id=villa-pinede" data-reveal="image" data-reveal-delay="120">
+            <a class="temoignage__projet" href="projet-detail.html?id=villa-pinede" data-reveal="image">
               <div class="media"><img data-img="accueil.temoignageProjet" alt="Séjour de la Villa Pinède ouvert sur l'extérieur" loading="lazy" data-sizes="400px"></div>
               <span class="label">Villa Pinède, Cassis</span>
             </a>
@@ -154,11 +155,11 @@
     <!-- ===== 5. CE QUI NOUS DISTINGUE ===== -->
     <section class="distingue" aria-labelledby="distingue-titre">
       <div class="container">
-        <div class="section-head section-head--split" data-reveal>
-          <h2 class="h2" id="distingue-titre">Ce qui nous distingue</h2>
-          <p class="section-head__text">De la première esquisse à la remise des clés, une seule équipe conçoit l’architecture, l’intérieur et la décoration de votre maison.</p>
+        <div class="section-head section-head--split">
+          <h2 class="h2" id="distingue-titre" data-reveal="lines">Ce qui nous distingue</h2>
+          <p class="section-head__text" data-reveal>De la première esquisse à la remise des clés, une seule équipe conçoit l’architecture, l’intérieur et la décoration de votre maison.</p>
         </div>
-        <a class="distingue__media media" href="apropos.html" data-cursor="Explorer" data-header="light" data-reveal="image" aria-label="Découvrir le studio et son équipe">
+        <a class="distingue__media media" href="apropos.html" data-cursor="Explorer" data-header="light" data-reveal="frame" aria-label="Découvrir le studio et son équipe">
           <img data-img="accueil.distingue" alt="Architecte travaillant sur une maquette d'étude dans l'atelier" loading="lazy" data-sizes="100vw">
         </a>
       </div>
@@ -167,23 +168,23 @@
     <!-- ===== 6. QUESTIONS ===== -->
     <section class="faq" aria-labelledby="faq-titre">
       <div class="container faq__inner">
-        <h2 class="h2" id="faq-titre" data-reveal>Questions</h2>
+        <h2 class="h2" id="faq-titre" data-reveal="lines">Questions</h2>
         <div class="faq__list">
-          <details class="faq__item" open data-reveal data-reveal-delay="0">
+          <details class="faq__item" open data-reveal>
             <summary class="faq__question">
               <span>Accompagnez-vous le projet jusqu’à la fin du chantier ?</span>
               <span class="faq__icon" aria-hidden="true"></span>
             </summary>
             <div class="faq__answer"><p>Conception de villas et de bâtiments, du permis de construire à la réception des travaux.</p></div>
           </details>
-          <details class="faq__item" data-reveal data-reveal-delay="80">
+          <details class="faq__item" data-reveal>
             <summary class="faq__question">
               <span>Que comprend l’architecture d’intérieur ?</span>
               <span class="faq__icon" aria-hidden="true"></span>
             </summary>
             <div class="faq__answer"><p>Redistribution des volumes, mobilier dessiné sur mesure, choix des matières et de la lumière.</p></div>
           </details>
-          <details class="faq__item" data-reveal data-reveal-delay="160">
+          <details class="faq__item" data-reveal>
             <summary class="faq__question">
               <span>Pourrai-je voir mon projet avant de construire ?</span>
               <span class="faq__icon" aria-hidden="true"></span>
@@ -196,11 +197,11 @@
 
     <!-- ===================== APPEL À L'ACTION FINAL (commun) ===================== -->
     <section class="cta-final" data-header="light" aria-labelledby="cta-titre">
-      <div class="cta-final__media media">
+      <div class="cta-final__media media" data-parallax="inside">
         <img data-img="commun.cta" alt="" loading="lazy" decoding="async">
       </div>
       <div class="cta-final__content">
-        <h2 class="cta-final__title" id="cta-titre">Parlons de votre prochain lieu</h2>
+        <h2 class="cta-final__title" id="cta-titre" data-reveal="lines">Parlons de votre prochain lieu</h2>
         <a class="btn-sand" href="contact.html">Décrire mon projet</a>
       </div>
     </section>

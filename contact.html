@@ -20,8 +20,9 @@
   <link rel="stylesheet" href="css/animations.css">
   <link rel="stylesheet" href="css/responsive.css">
 
-  <!-- Indique au CSS que JavaScript est actif (pour les animations) -->
-  <script>document.documentElement.classList.add("js");</script>
+  <!-- Indique au CSS que JavaScript est actif (pour les animations).
+       « is-return » : le header ne rejoue son entrée qu’à la première page visitée -->
+  <script>document.documentElement.classList.add("js");try{if(sessionStorage.getItem("alto-visit"))document.documentElement.classList.add("is-return");else sessionStorage.setItem("alto-visit","1")}catch(e){}</script>
 </head>
 <body class="page-contact">
   <a class="skip-link" href="#contenu">Aller au contenu</a>
@@ -88,8 +89,8 @@
 
         <!-- ===== Colonne gauche : présentation ===== -->
         <aside class="contact__aside">
-          <h1 class="h2 contact__title" data-reveal>Décrire <span class="accent">mon projet</span></h1>
-          <p class="contact__intro lead" data-reveal data-reveal-delay="100">Quelques questions pour préparer notre première rencontre. Vous recevez une réponse automatique, puis une proposition de rendez-vous sous 48 h.</p>
+          <h1 class="h2 contact__title" data-reveal="lines">Décrire <span class="accent">mon projet</span></h1>
+          <p class="contact__intro lead" data-reveal>Quelques questions pour préparer notre première rencontre. Vous recevez une réponse automatique, puis une proposition de rendez-vous sous 48 h.</p>
           <div class="contact__media media" data-reveal="image">
             <img data-img="contact.visuel" alt="Plan de maison dessiné à la main" data-sizes="(min-width: 769px) 30vw, 100vw">
           </div>

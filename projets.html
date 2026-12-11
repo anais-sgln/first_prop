@@ -20,8 +20,9 @@
   <link rel="stylesheet" href="css/animations.css">
   <link rel="stylesheet" href="css/responsive.css">
 
-  <!-- Indique au CSS que JavaScript est actif (pour les animations) -->
-  <script>document.documentElement.classList.add("js");</script>
+  <!-- Indique au CSS que JavaScript est actif (pour les animations).
+       « is-return » : le header ne rejoue son entrée qu’à la première page visitée -->
+  <script>document.documentElement.classList.add("js");try{if(sessionStorage.getItem("alto-visit"))document.documentElement.classList.add("is-return");else sessionStorage.setItem("alto-visit","1")}catch(e){}</script>
 </head>
 <body class="page-projets">
   <a class="skip-link" href="#contenu">Aller au contenu</a>
@@ -85,8 +86,8 @@
     <!-- ===== En-tête de page ===== -->
     <section class="page-intro">
       <div class="page-intro__inner container">
-        <h1 class="display" data-reveal>Nos projets</h1>
-        <p class="page-intro__text lead" data-reveal data-reveal-delay="120">Architecture, intérieurs et extérieurs : chaque projet est pensé comme une pièce unique.</p>
+        <h1 class="display" data-reveal="lines">Nos projets</h1>
+        <p class="page-intro__text lead" data-reveal>Architecture, intérieurs et extérieurs : chaque projet est pensé comme une pièce unique.</p>
       </div>
     </section>
 
@@ -116,11 +117,11 @@
 
     <!-- ===================== APPEL À L'ACTION FINAL (commun) ===================== -->
     <section class="cta-final" data-header="light" aria-labelledby="cta-titre">
-      <div class="cta-final__media media">
+      <div class="cta-final__media media" data-parallax="inside">
         <img data-img="commun.cta" alt="" loading="lazy" decoding="async">
       </div>
       <div class="cta-final__content">
-        <h2 class="cta-final__title" id="cta-titre">Parlons de votre prochain lieu</h2>
+        <h2 class="cta-final__title" id="cta-titre" data-reveal="lines">Parlons de votre prochain lieu</h2>
         <a class="btn-sand" href="contact.html">Décrire mon projet</a>
       </div>
     </section>

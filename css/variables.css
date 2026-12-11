@@ -98,6 +98,17 @@
   --duration-base: 0.45s;
   --duration-slow: 0.9s;
 
+  /* Langage de mouvement ALTO (« le trait et la lumière ») :
+     micro → survols · text → textes et titres · image → masques photo
+     ambient → dézoom lent des grandes photos · stagger → décalage en cascade */
+  --ease-mask: cubic-bezier(0.76, 0, 0.24, 1);  /* ouverture des masques */
+  --motion-micro: 0.35s;
+  --motion-text: 0.9s;
+  --motion-image: 1.3s;
+  --motion-ambient: 2.4s;
+  --stagger: 80ms;
+  --rise: 1.5rem;                /* montée des textes à l'apparition */
+
   --z-header: 100;
   --z-menu: 90;
 }

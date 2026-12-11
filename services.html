@@ -20,8 +20,9 @@
   <link rel="stylesheet" href="css/animations.css">
   <link rel="stylesheet" href="css/responsive.css">
 
-  <!-- Indique au CSS que JavaScript est actif (pour les animations) -->
-  <script>document.documentElement.classList.add("js");</script>
+  <!-- Indique au CSS que JavaScript est actif (pour les animations).
+       « is-return » : le header ne rejoue son entrée qu’à la première page visitée -->
+  <script>document.documentElement.classList.add("js");try{if(sessionStorage.getItem("alto-visit"))document.documentElement.classList.add("is-return");else sessionStorage.setItem("alto-visit","1")}catch(e){}</script>
 </head>
 <body class="page-services">
   <a class="skip-link" href="#contenu">Aller au contenu</a>
@@ -85,8 +86,8 @@
     <!-- ===== En-tête de page ===== -->
     <section class="page-intro">
       <div class="page-intro__inner container container--wide">
-        <h1 class="display" data-reveal>Nos services</h1>
-        <p class="page-intro__text lead" data-reveal data-reveal-delay="120">Une équipe, quatre métiers : vous n’avez qu’un interlocuteur du début à la fin.</p>
+        <h1 class="display" data-reveal="lines">Nos services</h1>
+        <p class="page-intro__text lead" data-reveal>Une équipe, quatre métiers : vous n’avez qu’un interlocuteur du début à la fin.</p>
       </div>
     </section>
 
@@ -97,8 +98,8 @@
           <img data-img="services.architecture" alt="Maison contemporaine aux volumes blancs en béton" loading="lazy" data-sizes="(min-width: 769px) 55vw, 100vw">
         </div>
         <div class="service__text">
-          <h2 class="h2" data-reveal>Architecture</h2>
-          <p data-reveal data-reveal-delay="100">Conception de villas et de bâtiments, du permis de construire à la réception des travaux.</p>
+          <h2 class="h2" data-reveal="lines">Architecture</h2>
+          <p data-reveal>Conception de villas et de bâtiments, du permis de construire à la réception des travaux.</p>
         </div>
       </article>
       <article class="service service--reverse" id="architecture-interieur">
@@ -106,8 +107,8 @@
           <img data-img="services.interieur" alt="Séjour meublé avec canapé, table basse et tableau" loading="lazy" data-sizes="(min-width: 769px) 55vw, 100vw">
         </div>
         <div class="service__text">
-          <h2 class="h2" data-reveal>Architecture<br>d’intérieur</h2>
-          <p data-reveal data-reveal-delay="100">Redistribution des volumes, mobilier dessiné sur mesure, choix des matières et de la lumière.</p>
+          <h2 class="h2" data-reveal="lines">Architecture<br>d’intérieur</h2>
+          <p data-reveal>Redistribution des volumes, mobilier dessiné sur mesure, choix des matières et de la lumière.</p>
         </div>
       </article>
       <article class="service" id="visualisation-3d">
@@ -115,8 +116,8 @@
           <img data-img="services.visualisation" alt="Plans d'architecte, crayons et règle sur une table" loading="lazy" data-sizes="(min-width: 769px) 55vw, 100vw">
         </div>
         <div class="service__text">
-          <h2 class="h2" data-reveal>Visualisation 3D</h2>
-          <p data-reveal data-reveal-delay="100">Images et visites immersives pour voir votre lieu et décider avant de construire.</p>
+          <h2 class="h2" data-reveal="lines">Visualisation 3D</h2>
+          <p data-reveal>Images et visites immersives pour voir votre lieu et décider avant de construire.</p>
         </div>
       </article>
       <article class="service service--reverse" id="materiaux">
@@ -124,8 +125,8 @@
           <img data-img="services.materiaux" alt="Échantillons de marbre et de pierre naturelle" loading="lazy" data-sizes="(min-width: 769px) 55vw, 100vw">
         </div>
         <div class="service__text">
-          <h2 class="h2" data-reveal>Matériaux</h2>
-          <p data-reveal data-reveal-delay="100">Coordination des artisans, visites hebdomadaires et respect du budget jusqu’à la remise des clés.</p>
+          <h2 class="h2" data-reveal="lines">Matériaux</h2>
+          <p data-reveal>Coordination des artisans, visites hebdomadaires et respect du budget jusqu’à la remise des clés.</p>
         </div>
       </article>
     </section>
@@ -133,24 +134,24 @@
     <!-- ===== Quatre étapes ===== -->
     <section class="steps" aria-labelledby="steps-titre">
       <div class="container container--wide">
-        <div class="steps__head" data-reveal>
-          <h2 class="h2" id="steps-titre">Quatre étapes,<br><span class="accent">un seul fil</span></h2>
-          <p>Chaque étape se termine par une validation avec vous.</p>
+        <div class="steps__head">
+          <h2 class="h2" id="steps-titre" data-reveal="lines">Quatre étapes,<br><span class="accent">un seul fil</span></h2>
+          <p data-reveal>Chaque étape se termine par une validation avec vous.</p>
         </div>
         <ol class="steps__list">
-          <li class="steps__item" data-reveal data-reveal-delay="0">
+          <li class="steps__item" data-reveal>
             <h3 class="steps__title">Rencontre</h3>
             <p>Un premier rendez-vous pour comprendre vos envies, le lieu et le budget.</p>
           </li>
-          <li class="steps__item" data-reveal data-reveal-delay="100">
+          <li class="steps__item" data-reveal>
             <h3 class="steps__title">Esquisse</h3>
             <p>Plans, ambiances et premières images 3D.</p>
           </li>
-          <li class="steps__item" data-reveal data-reveal-delay="200">
+          <li class="steps__item" data-reveal>
             <h3 class="steps__title">Conception</h3>
             <p>Dossier technique, matériaux, sélection des artisans.</p>
           </li>
-          <li class="steps__item" data-reveal data-reveal-delay="300">
+          <li class="steps__item" data-reveal>
             <h3 class="steps__title">Chantier</h3>
             <p>Suivi hebdomadaire jusqu’à la remise des clés.</p>
           </li>
@@ -160,11 +161,11 @@
 
     <!-- ===================== APPEL À L'ACTION FINAL (commun) ===================== -->
     <section class="cta-final" data-header="light" aria-labelledby="cta-titre">
-      <div class="cta-final__media media">
+      <div class="cta-final__media media" data-parallax="inside">
         <img data-img="commun.cta" alt="" loading="lazy" decoding="async">
       </div>
       <div class="cta-final__content">
-        <h2 class="cta-final__title" id="cta-titre">Parlons de votre prochain lieu</h2>
+        <h2 class="cta-final__title" id="cta-titre" data-reveal="lines">Parlons de votre prochain lieu</h2>
         <a class="btn-sand" href="contact.html">Décrire mon projet</a>
       </div>
     </section>

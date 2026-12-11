@@ -252,9 +252,10 @@
   transform: scale(1);
 }
 
-/* Le léger dézoom de la diapositive active dure 6 s */
-.js .carousel__slide img.is-loaded {
-  transition-duration: 0.8s, 6s;
+/* Le léger dézoom de la diapositive active dure 6 s
+   (variable lue par css/animations.css, rubrique 9) */
+.carousel__slide {
+  --img-zoom-duration: 6s;
 }
 
 /* Dégradé bas pour la lisibilité du nom du projet */
@@ -665,6 +666,21 @@
 
 .card:hover .card__aside .icon {
   transform: translate(3px, -3px);
+}
+
+/* Les informations se soulèvent à peine : la carte invite au clic */
+.card__info {
+  transition: transform var(--duration-base) var(--ease-out);
+}
+
+@media (hover: hover) {
+  .card:hover .card__info {
+    transform: translateY(-4px);
+  }
+}
+
+.card:focus-visible .card__info {
+  transform: translateY(-4px);
 }
 
 /* --- Liste : une ligne éditoriale par projet --- */

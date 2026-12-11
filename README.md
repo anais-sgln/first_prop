@@ -85,7 +85,18 @@ Conseil : exporter les photos en JPEG ou WebP, 2200 px de large maximum, 300 à 
 Il reste **transparent** en permanence. Les sections sombres portent l'attribut `data-header="light"` : quand l'une d'elles passe sous le header, son texte devient blanc. Pour une nouvelle section sombre, il suffit d'ajouter cet attribut.
 
 ### Les animations
-Ajouter `data-reveal` à un élément le fait apparaître en fondu au défilement ; `data-reveal="image"` dévoile une image ; `data-reveal-delay="150"` décale l'apparition. Avec la préférence système « réduire les animations », tout s'affiche directement.
+Langage de mouvement « le trait et la lumière » : les lignes se tracent, les photos s'ouvrent comme une baie, les textes se posent. Durées et courbes dans `css/variables.css` (rubrique *Mouvements*), effets dans `css/animations.css`, pilotage dans `js/animations.js`.
+
+| Attribut | Effet |
+|---|---|
+| `data-reveal` | fondu + légère montée au défilement |
+| `data-reveal="lines"` | titre révélé ligne par ligne (le HTML d'origine est restauré ensuite) |
+| `data-reveal="image"` | la photo se dévoile du bas vers le haut, avec un léger dézoom |
+| `data-reveal="frame"` | le cadre de la photo s'ouvre sur les quatre côtés (grandes photos) |
+| `data-reveal-delay="200"` | décalage imposé ; sinon les éléments qui apparaissent ensemble sont décalés automatiquement |
+| `data-parallax="hero"` / `"inside"` | parallaxe discrète (souris uniquement) |
+
+Également : entrée du header à la première page visitée, transitions de page natives (View Transitions, sans délai), filets de la FAQ et de la liste des projets qui se tracent, boutons qui se remplissent depuis le bas. Sur écran tactile, ni parallaxe ni effets de survol. Avec la préférence système « réduire les animations », tout s'affiche directement.
 
 ## Fonctionnalités
 

@@ -20,8 +20,9 @@
   <link rel="stylesheet" href="css/animations.css">
   <link rel="stylesheet" href="css/responsive.css">
 
-  <!-- Indique au CSS que JavaScript est actif (pour les animations) -->
-  <script>document.documentElement.classList.add("js");</script>
+  <!-- Indique au CSS que JavaScript est actif (pour les animations).
+       « is-return » : le header ne rejoue son entrée qu’à la première page visitée -->
+  <script>document.documentElement.classList.add("js");try{if(sessionStorage.getItem("alto-visit"))document.documentElement.classList.add("is-return");else sessionStorage.setItem("alto-visit","1")}catch(e){}</script>
 </head>
 <body class="page-legal">
   <a class="skip-link" href="#contenu">Aller au contenu</a>
@@ -85,8 +86,8 @@
     <!-- ===== En-tête de page ===== -->
     <section class="page-intro">
       <div class="page-intro__inner container">
-        <h1 class="display" data-reveal>Mentions légales</h1>
-        <p class="page-intro__text lead" data-reveal data-reveal-delay="120">Informations légales et politique de confidentialité du site.</p>
+        <h1 class="display" data-reveal="lines">Mentions légales</h1>
+        <p class="page-intro__text lead" data-reveal>Informations légales et politique de confidentialité du site.</p>
       </div>
     </section>
 
