@@ -100,6 +100,14 @@ Langage de mouvement « le trait et la lumière » : les lignes se tracent, les 
 | `data-scroll="expand"` | la photo s'élargit avec le défilement jusqu'au plein cadre (accueil) |
 | `data-drift="36"` | l'élément glisse de ±36 px : profondeur entre deux photos (souris uniquement) |
 
+**Touche olive au survol** : au passage du curseur sur le footer, les boutons et les grands titres, l'élément prend un instant la teinte olive `#BAB86C`, puis revient progressivement à sa couleur. Nulle part ailleurs, et jamais sur écran tactile. Couleur : `--color-olive`, durée : `--motion-tint` dans `css/variables.css`.
+
+**Autres effets** (inspirés d'eladiodieste.com et bloom3d.studio) :
+- *Ouverture de l'accueil* (première page de la visite) : la photo naît d'une petite fenêtre au centre d'un écran chocolat et s'ouvre jusqu'au plein écran.
+- *Défilement amorti* : à la molette, la page glisse et se pose (souris uniquement ; clavier et barre de défilement inchangés).
+- *Boutons* : au survol, le libellé monte et sa copie arrive par le bas.
+- *Services* : `data-scroll="thread"` fait se dérouler un fil au-dessus des quatre étapes (grand écran).
+
 Le carrousel de l'accueil change de projet avec un « panneau coulissant » : la nouvelle photo glisse sous un masque, l'ancienne est poussée, puis le nom du projet se pose.
 
 Également : entrée du header à la première page visitée, transitions de page natives (View Transitions, sans délai), filets de la FAQ et de la liste des projets qui se tracent, boutons qui se remplissent depuis le bas. Sur écran tactile, ni parallaxe ni effets de survol. Avec la préférence système « réduire les animations », tout s'affiche directement.

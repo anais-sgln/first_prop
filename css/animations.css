@@ -237,6 +237,23 @@
   clip-path: inset(0);
 }
 
+/* Accueil, première page de la visite : la photo naît d'une petite
+   fenêtre au centre d'un écran chocolat et s'ouvre jusqu'au plein écran,
+   pendant que le titre se pose. Les visites suivantes gardent
+   l'ouverture discrète ci-dessus.                                       */
+.js:not(.is-return) .hero[data-scroll="depth"] {
+  background-color: var(--color-chocolate);
+}
+
+.js:not(.is-return) .hero[data-scroll="depth"] .hero__media {
+  clip-path: inset(40% 42%);
+  transition: clip-path 1.7s var(--ease-open) 0.15s;
+}
+
+.js.is-ready:not(.is-return) .hero[data-scroll="depth"] .hero__media {
+  clip-path: inset(0);
+}
+
 .js .hero__media img,
 .js .project-hero__media img {
   transform: scale(1.1);
@@ -326,6 +343,42 @@
   scale: calc(1.15 - var(--expand, 0) * 0.15);
 }
 
+/* Services — « Quatre étapes, un seul fil » : un trait se déroule
+   au-dessus des étapes avec le défilement, un point en marque l'avancée.
+   Grand écran uniquement (quand les quatre étapes sont alignées).       */
+@media (min-width: 1025px) {
+  .has-scroll-scenes [data-scroll="thread"] {
+    position: relative;
+  }
+
+  .has-scroll-scenes [data-scroll="thread"]::before,
+  .has-scroll-scenes [data-scroll="thread"]::after {
+    content: "";
+    position: absolute;
+    top: -2.75rem;
+    pointer-events: none;
+  }
+
+  .has-scroll-scenes [data-scroll="thread"]::before {
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: var(--color-line-strong);
+    transform: scaleX(var(--thread, 0));
+    transform-origin: left;
+  }
+
+  .has-scroll-scenes [data-scroll="thread"]::after {
+    left: calc(var(--thread, 0) * 100%);
+    width: 7px;
+    height: 7px;
+    margin: -3px 0 0 -3.5px;
+    border-radius: 50%;
+    background: var(--color-chocolate);
+    opacity: min(1, calc(var(--thread, 0) * 20));
+  }
+}
+
 /* ---------- 8 bis. Carrousel : panneau coulissant (js/carousel.js) ----------
    La nouvelle photo glisse sous un masque, l'ancienne est poussée,
    puis le nom du projet et sa légende se posent.                       */
@@ -397,6 +450,70 @@
   [data-scroll="expand"] {
     --expand-y: 4%;
     --expand-x: 6%;
+  }
+}
+
+/* ---------- 10 bis. Touche olive au survol ----------
+   Au passage du curseur sur le footer, les boutons et les grands titres,
+   l'élément prend un instant la teinte olive (--color-olive), puis
+   revient progressivement à sa propre couleur. Nulle part ailleurs.
+   Souris uniquement : rien ne change sur écran tactile.                 */
+@property --fill-color {
+  syntax: "<color>";
+  inherits: false;
+  initial-value: #381d14;
+}
+
+/* Sans étape finale : l'animation revient d'elle-même à la couleur
+   normale de l'élément (chocolat, blanc, encre…).                       */
+@keyframes tint-bg   { 0%, 22% { background-color: var(--color-olive); } }
+@keyframes tint-text { 0%, 22% { color: var(--color-olive); } }
+@keyframes tint-fill { 0%, 22% { --fill-color: var(--color-olive); } }
+
+@media (hover: hover) {
+  /* Footer */
+  .site-footer:hover {
+    animation: tint-bg var(--motion-tint) var(--ease-in-out);
+  }
+
+  /* Boutons : le remplissage monte en olive puis devient chocolat */
+  .btn-sand:hover,
+  .btn-dark:hover {
+    animation: tint-fill calc(var(--motion-tint) * 0.75) var(--ease-in-out);
+  }
+
+  .btn-pill:hover {
+    animation: tint-bg calc(var(--motion-tint) * 0.75) var(--ease-in-out);
+  }
+
+  /* Grands titres (et leurs mots en couleur) */
+  main h1:hover,
+  main .h2:hover,
+  .cta-final__title:hover,
+  main h1:hover .accent,
+  main .h2:hover .accent {
+    animation: tint-text var(--motion-tint) var(--ease-in-out);
+  }
+}
+
+/* ---------- 10 ter. Boutons : le texte « roule » au survol ----------
+   Le libellé monte hors de son cadre ; sa copie (une ombre du texte,
+   placée 2 lignes plus bas) prend sa place. Structure posée par
+   js/animations.js (rubrique 4), souris uniquement.                     */
+.btn-roll {
+  display: inline-block;
+  clip-path: inset(0 -0.3em); /* masque haut et bas, jamais les côtés */
+}
+
+.btn-roll__text {
+  display: inline-block;
+  text-shadow: 0 2em currentColor;
+  transition: transform 0.6s var(--ease-mask);
+}
+
+@media (hover: hover) {
+  :hover > .btn-roll > .btn-roll__text {
+    transform: translateY(-2em);
   }
 }
 

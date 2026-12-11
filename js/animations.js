@@ -10,8 +10,10 @@
         data-reveal-delay    → décalage imposé en millisecondes (ex. "200")
       Les éléments qui apparaissent ensemble sont décalés automatiquement.
    2. Titres ligne par ligne
-   3. Parallaxe discrète [data-parallax] (souris uniquement)
-   4. Ouverture de page (classe .is-ready)
+   3. Scènes liées au défilement (parallaxe, profondeur, encre, élargissement, fil)
+   4. Boutons : texte qui roule au survol
+   5. Défilement amorti à la molette
+   6. Ouverture de page (classe .is-ready)
    ========================================================================== */
 
 (function () {
@@ -147,6 +149,7 @@
        data-scroll="depth"   → hero : le texte s'éloigne, la photo avance (--scroll-out)
        data-scroll="ink"     → citation qui « s'encre » mot à mot pendant la lecture
        data-scroll="expand"  → la photo s'élargit jusqu'au plein cadre (--expand)
+       data-scroll="thread"  → un fil se déroule le long des étapes (--thread)
      Souris uniquement :
        data-parallax="hero"   → la photo d'ouverture descend moins vite que la page
        data-parallax="inside" → la photo glisse de ±4 % dans son cadre
@@ -181,6 +184,13 @@
       scenes.push({ el: el, update: function (rect, vh) {
         var p = clamp((vh - rect.top) / (vh * 0.8));
         setVar(el, "--expand", (1 - (1 - p) * (1 - p)).toFixed(3)); // ralentit en fin de course
+      } });
+    });
+
+    // Fil des étapes : se déroule de la première à la dernière étape
+    document.querySelectorAll('[data-scroll="thread"]').forEach(function (el) {
+      scenes.push({ el: el, update: function (rect, vh) {
+        setVar(el, "--thread", clamp((vh * 0.8 - rect.top) / (rect.height * 0.6 + vh * 0.3)).toFixed(3));
       } });
     });
 
@@ -284,7 +294,73 @@
     });
   }
 
-  /* ---------- 4. Ouverture de page ----------
+  /* ---------- 4. Boutons : le texte « roule » au survol ----------
+     Le libellé monte et laisse place à sa copie, qui arrive par le bas
+     (la copie est une ombre du texte : rien n'est dupliqué dans la page).
+     Styles : animations.css, rubrique 10 ter. */
+  if (finePointer && !reduceMotion) {
+    // (le bouton d'envoi du formulaire n'est pas concerné : son texte change pendant l'envoi)
+    document.querySelectorAll(".btn-sand, .btn-pill").forEach(function (btn) {
+      if (btn.querySelector(".btn-roll") || !btn.textContent.trim()) return;
+      var frame = document.createElement("span"); // cadre qui masque
+      var text = document.createElement("span");  // ligne qui monte
+      frame.className = "btn-roll";
+      text.className = "btn-roll__text";
+      while (btn.firstChild) text.appendChild(btn.firstChild);
+      frame.appendChild(text);
+      btn.appendChild(frame);
+    });
+  }
+
+  /* ---------- 5. Défilement amorti (souris uniquement) ----------
+     La molette ne saute plus : la page glisse et se pose en douceur.
+     Le clavier, la barre de défilement, le pavé tactile horizontal,
+     le zoom (Ctrl + molette) et le menu ouvert gardent leur comportement. */
+  if (finePointer && !reduceMotion) {
+    var target = window.scrollY;
+    var current = target;
+    var smoothing = null;
+    var lastTime = 0;
+
+    var maxScroll = function () {
+      return document.documentElement.scrollHeight - window.innerHeight;
+    };
+
+    var step = function (time) {
+      var dt = lastTime ? Math.min(time - lastTime, 50) : 16.7;
+      lastTime = time;
+      // Même rendu quel que soit l'écran (60 ou 120 images par seconde)
+      current += (target - current) * (1 - Math.pow(0.9, dt / 16.7));
+      if (Math.abs(target - current) < 0.5) current = target;
+      window.scrollTo({ top: current, behavior: "instant" });
+      if (current !== target) {
+        smoothing = requestAnimationFrame(step);
+      } else {
+        smoothing = null;
+        lastTime = 0;
+      }
+    };
+
+    window.addEventListener("wheel", function (event) {
+      if (event.ctrlKey || event.defaultPrevented) return;
+      if (Math.abs(event.deltaX) > Math.abs(event.deltaY)) return;
+      if (document.body.classList.contains("is-menu-open")) return;
+      if (event.target.closest && event.target.closest(".menu, textarea, select, [data-native-scroll]")) return;
+
+      event.preventDefault();
+      if (!smoothing) target = current = window.scrollY;
+      var unit = event.deltaMode === 1 ? 40 : event.deltaMode === 2 ? window.innerHeight : 1;
+      target = Math.max(0, Math.min(maxScroll(), target + event.deltaY * unit));
+      if (!smoothing) smoothing = requestAnimationFrame(step);
+    }, { passive: false });
+
+    // Défilement venu d'ailleurs (clavier, ancre, barre) : on se recale
+    window.addEventListener("scroll", function () {
+      if (!smoothing) target = current = window.scrollY;
+    }, { passive: true });
+  }
+
+  /* ---------- 6. Ouverture de page ----------
      Deux images plus tard : l'état de départ est bien affiché avant
      que le header, la photo d'ouverture et ses textes ne s'animent. */
   requestAnimationFrame(function () {

@@ -44,6 +44,7 @@
   --color-white: #ffffff;
   --color-error: #b3261e;        /* erreurs de formulaire               */
   --color-placeholder: #e9e1d3;  /* fond des images pendant le chargement */
+  --color-olive: #bab86c;        /* teinte d'apparition, qui se fond ensuite en chocolat */
 
   /* ---------- Typographie ---------- */
   --font-heading: "Sora", "Helvetica Neue", Arial, sans-serif;
@@ -102,12 +103,14 @@
      micro → survols · text → textes et titres · image → masques photo
      ambient → dézoom lent des grandes photos · stagger → décalage en cascade */
   --ease-mask: cubic-bezier(0.76, 0, 0.24, 1);  /* ouverture des masques */
+  --ease-open: cubic-bezier(0.33, 0, 0, 1);     /* grande ouverture, très tenue en fin de course */
   --motion-micro: 0.35s;
   --motion-text: 0.9s;
   --motion-image: 1.3s;
   --motion-ambient: 2.4s;
   --stagger: 80ms;
   --rise: 1.5rem;                /* montée des textes à l'apparition */
+  --motion-tint: 1.8s;           /* passage olive → chocolat (olive tenu ≈ 0,4 s) */
 
   --z-header: 100;
   --z-menu: 90;

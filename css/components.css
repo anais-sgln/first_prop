@@ -377,7 +377,9 @@
   letter-spacing: var(--ls-label);
   text-transform: uppercase;
   /* Au survol, le chocolat monte depuis le bas comme un niveau qui se remplit */
-  background-image: linear-gradient(var(--color-chocolate), var(--color-chocolate));
+  /* --fill-color : couleur du remplissage au survol (touche olive, animations.css) */
+  --fill-color: var(--color-chocolate);
+  background-image: linear-gradient(var(--fill-color), var(--fill-color));
   background-repeat: no-repeat;
   background-position: 50% 100%;
   background-size: 100% 0%;
@@ -414,7 +416,9 @@
   font-weight: var(--fw-semibold);
   letter-spacing: var(--ls-label);
   text-transform: uppercase;
-  background-image: linear-gradient(var(--color-chocolate-soft), var(--color-chocolate-soft));
+  /* --fill-color : couleur du remplissage au survol (touche olive, animations.css) */
+  --fill-color: var(--color-chocolate-soft);
+  background-image: linear-gradient(var(--fill-color), var(--fill-color));
   background-repeat: no-repeat;
   background-position: 50% 100%;
   background-size: 100% 0%;
