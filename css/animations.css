@@ -229,6 +229,7 @@
   clip-path: inset(3%);
   transition: clip-path calc(var(--motion-image) + 0.2s) var(--ease-mask);
   --img-zoom-duration: var(--motion-ambient);
+  --img-reveal-duration: 0.2s; /* le léger zoom au défilement suit sans retard */
 }
 
 .is-ready .hero__media,
@@ -269,11 +270,14 @@
   transform: none;
 }
 
-/* ---------- 8. Parallaxe ----------
-   Trois endroits seulement : photo d'ouverture (accueil, fiche projet),
-   photos pleine largeur de la fiche projet, bloc d'appel final.
-   Souris uniquement (classe .has-parallax posée par js/animations.js).
-   La photo est très légèrement agrandie pour ne jamais laisser de vide. */
+/* ---------- 8. Scènes liées au défilement (js/animations.js, rubrique 3) ----------
+   Les valeurs (--scroll-out, --expand, --parallax-y, --drift-y) suivent
+   le défilement. Classes posées sur <html> :
+   .has-scroll-scenes → tous écrans · .has-parallax → souris uniquement   */
+
+/* Parallaxe : photo d'ouverture, photos pleine largeur de la fiche projet,
+   bloc d'appel final. La photo est très légèrement agrandie pour ne
+   jamais laisser de vide.                                               */
 .has-parallax [data-parallax] img {
   translate: 0 var(--parallax-y, 0px);
 }
@@ -281,6 +285,91 @@
 .has-parallax [data-parallax="inside"] img {
   transform: scale(1.09);
 }
+
+/* Accueil — hero en profondeur : en quittant l'écran, le texte s'éloigne
+   et s'efface, la photo avance imperceptiblement.                       */
+.has-scroll-scenes [data-scroll="depth"] .hero__content {
+  opacity: calc(1 - var(--scroll-out, 0) * 1.6);
+  translate: 0 calc(var(--scroll-out, 0) * -5rem);
+}
+
+.has-scroll-scenes [data-scroll="depth"] .hero__media img {
+  scale: calc(1 + var(--scroll-out, 0) * 0.08);
+}
+
+/* Accueil — la citation « s'encre » mot à mot pendant la lecture */
+.is-ink .ink-word {
+  opacity: 0.16;
+  transition: opacity 0.5s var(--ease-out);
+}
+
+.is-ink .ink-word.is-lit {
+  opacity: 1;
+}
+
+/* Accueil — deux photos du témoignage à des profondeurs différentes */
+.has-parallax [data-drift] {
+  translate: 0 var(--drift-y, 0px);
+}
+
+/* Accueil — « Ce qui nous distingue » : la photo s'élargit avec le
+   défilement jusqu'au plein cadre, en se posant (léger dézoom).        */
+.has-scroll-scenes [data-scroll="expand"] {
+  clip-path: inset(
+    calc((1 - var(--expand, 0)) * var(--expand-y, 7%))
+    calc((1 - var(--expand, 0)) * var(--expand-x, 14%))
+  );
+  --img-reveal-duration: 0.2s; /* suit le défilement sans retard */
+}
+
+.has-scroll-scenes [data-scroll="expand"] img {
+  scale: calc(1.15 - var(--expand, 0) * 0.15);
+}
+
+/* ---------- 8 bis. Carrousel : panneau coulissant (js/carousel.js) ----------
+   La nouvelle photo glisse sous un masque, l'ancienne est poussée,
+   puis le nom du projet et sa légende se posent.                       */
+.carousel__slide.is-active {
+  z-index: 1;
+}
+
+.carousel__slide.is-entering {
+  transition: none;
+  animation: slide-wipe-next 1.15s var(--ease-mask) both;
+}
+
+.carousel__slide.is-entering img {
+  animation: slide-image-next 1.15s var(--ease-mask) both;
+}
+
+.carousel__slide.is-leaving {
+  opacity: 1;
+  visibility: visible;
+  transition: none;
+}
+
+.carousel__slide.is-leaving img {
+  animation: slide-push-next 1.15s var(--ease-mask) both;
+}
+
+.carousel[data-direction="prev"] .carousel__slide.is-entering     { animation-name: slide-wipe-prev; }
+.carousel[data-direction="prev"] .carousel__slide.is-entering img { animation-name: slide-image-prev; }
+.carousel[data-direction="prev"] .carousel__slide.is-leaving img  { animation-name: slide-push-prev; }
+
+.carousel__slide.is-entering .carousel__name {
+  animation: fade-rise var(--motion-text) var(--ease-out) 0.5s both;
+}
+
+.carousel__slide.is-entering .carousel__meta {
+  animation: fade-rise var(--motion-text) var(--ease-out) 0.62s both;
+}
+
+@keyframes slide-wipe-next  { from { clip-path: inset(0 0 0 100%); } to { clip-path: inset(0); } }
+@keyframes slide-wipe-prev  { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+@keyframes slide-image-next { from { translate: 14% 0; } }
+@keyframes slide-image-prev { from { translate: -14% 0; } }
+@keyframes slide-push-next  { to   { translate: -8% 0; } }
+@keyframes slide-push-prev  { to   { translate: 8% 0; } }
 
 /* ---------- 9. Les images apparaissent en fondu une fois chargées ---------- */
 .js .media img {
@@ -303,6 +392,11 @@
   .js [data-reveal="frame"] {
     --frame-inset-y: 4%;
     --frame-inset-x: 3%;
+  }
+
+  [data-scroll="expand"] {
+    --expand-y: 4%;
+    --expand-x: 6%;
   }
 }
 
@@ -338,7 +432,8 @@
   }
 
   .js .hero__media,
-  .js .project-hero__media {
+  .js .project-hero__media,
+  [data-scroll="expand"] {
     clip-path: none;
   }
 

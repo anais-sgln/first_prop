@@ -95,6 +95,12 @@ Langage de mouvement « le trait et la lumière » : les lignes se tracent, les 
 | `data-reveal="frame"` | le cadre de la photo s'ouvre sur les quatre côtés (grandes photos) |
 | `data-reveal-delay="200"` | décalage imposé ; sinon les éléments qui apparaissent ensemble sont décalés automatiquement |
 | `data-parallax="hero"` / `"inside"` | parallaxe discrète (souris uniquement) |
+| `data-scroll="depth"` | hero : en le quittant, le texte s'éloigne et la photo avance (accueil) |
+| `data-scroll="ink"` | la citation s'encre mot à mot pendant le défilement (accueil) |
+| `data-scroll="expand"` | la photo s'élargit avec le défilement jusqu'au plein cadre (accueil) |
+| `data-drift="36"` | l'élément glisse de ±36 px : profondeur entre deux photos (souris uniquement) |
+
+Le carrousel de l'accueil change de projet avec un « panneau coulissant » : la nouvelle photo glisse sous un masque, l'ancienne est poussée, puis le nom du projet se pose.
 
 Également : entrée du header à la première page visitée, transitions de page natives (View Transitions, sans délai), filets de la FAQ et de la liste des projets qui se tracent, boutons qui se remplissent depuis le bas. Sur écran tactile, ni parallaxe ni effets de survol. Avec la préférence système « réduire les animations », tout s'affiche directement.
 

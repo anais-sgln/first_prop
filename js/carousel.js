@@ -47,10 +47,35 @@
 
   var slides = track.querySelectorAll(".carousel__slide");
 
-  /* ---------- Changement de diapositive ---------- */
+  // Les photos suivantes se chargent dès que la page est prête :
+  // le panneau coulissant ne dévoile jamais un cadre vide
+  window.addEventListener("load", function () {
+    slides.forEach(function (slide) { slide.querySelector("img").loading = "eager"; });
+  });
+
+  /* ---------- Changement de diapositive ----------
+     Effet « panneau coulissant » (css/animations.css) : la nouvelle photo
+     glisse sous un masque pendant que l'ancienne est légèrement poussée. */
+  var WIPE = 1150;      // durée du panneau (ms)
+  var LOCK = 900;       // pas de nouveau changement avant la fin du geste
+  var locked = false;
+  var cleanup = null;
+
   function goTo(index) {
     var next = (index + slides.length) % slides.length;
-    if (next === current) return;
+    if (next === current || locked) return;
+
+    locked = true;
+    setTimeout(function () { locked = false; }, LOCK);
+
+    carousel.dataset.direction = index > current ? "next" : "prev";
+    slides.forEach(function (s) { s.classList.remove("is-entering", "is-leaving"); });
+    slides[current].classList.add("is-leaving");
+    slides[next].classList.add("is-entering");
+    clearTimeout(cleanup);
+    cleanup = setTimeout(function () {
+      slides.forEach(function (s) { s.classList.remove("is-entering", "is-leaving"); });
+    }, WIPE + 50);
 
     slides[current].classList.remove("is-active");
     slides[current].tabIndex = -1;

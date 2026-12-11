@@ -139,55 +139,149 @@
   window.ALTO.observeReveal = observeReveal;
   observeReveal();
 
-  /* ---------- 3. Parallaxe ----------
-     data-parallax="hero"   → la photo d'ouverture descend moins vite que la page
-     data-parallax="inside" → la photo glisse de ±4 % dans son cadre
-     Calcul uniquement pour les éléments visibles, une fois par image. */
+  /* ---------- 3. Scènes liées au défilement ----------
+     Un seul écouteur de scroll, une seule mise à jour par image,
+     et uniquement pour les éléments visibles à l'écran.
+
+     Partout (sauf « réduire les animations ») :
+       data-scroll="depth"   → hero : le texte s'éloigne, la photo avance (--scroll-out)
+       data-scroll="ink"     → citation qui « s'encre » mot à mot pendant la lecture
+       data-scroll="expand"  → la photo s'élargit jusqu'au plein cadre (--expand)
+     Souris uniquement :
+       data-parallax="hero"   → la photo d'ouverture descend moins vite que la page
+       data-parallax="inside" → la photo glisse de ±4 % dans son cadre
+       data-drift="40"        → l'élément glisse de ±40 px (profondeur entre photos) */
   var finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
-  var layers = document.querySelectorAll("[data-parallax]");
+  var scenes = [];
 
-  if (layers.length && finePointer && !reduceMotion && "IntersectionObserver" in window) {
-    root.classList.add("has-parallax");
+  function clamp(v) { return Math.max(0, Math.min(1, v)); }
 
+  // Position de l'élément par rapport au centre de l'écran : -0,5 (haut) → 0,5 (bas)
+  function centerProgress(rect, vh) {
+    var p = (rect.top + rect.height / 2 - vh / 2) / (vh + rect.height);
+    return Math.max(-0.5, Math.min(0.5, p));
+  }
+
+  function setVar(el, name, value) {
+    el.style.setProperty(name, value);
+  }
+
+  if (!reduceMotion && "IntersectionObserver" in window) {
+    root.classList.add("has-scroll-scenes");
+
+    // Hero : de 0 (en place) à 1 (sorti de l'écran)
+    document.querySelectorAll('[data-scroll="depth"]').forEach(function (el) {
+      scenes.push({ el: el, update: function (rect) {
+        setVar(el, "--scroll-out", clamp(-rect.top / rect.height).toFixed(3));
+      } });
+    });
+
+    // Photo qui s'élargit : complète quand son haut atteint 20 % de l'écran
+    document.querySelectorAll('[data-scroll="expand"]').forEach(function (el) {
+      scenes.push({ el: el, update: function (rect, vh) {
+        var p = clamp((vh - rect.top) / (vh * 0.8));
+        setVar(el, "--expand", (1 - (1 - p) * (1 - p)).toFixed(3)); // ralentit en fin de course
+      } });
+    });
+
+    // Citation : chaque mot s'encre à son tour
+    document.querySelectorAll('[data-scroll="ink"]').forEach(function (el) {
+      var target = el.querySelector("p") || el;
+      wrapInk(target);
+      var words = target.querySelectorAll(".ink-word");
+      var lit = -1;
+      el.classList.add("is-ink");
+      scenes.push({ el: el, update: function (rect, vh) {
+        var p = clamp((vh * 0.85 - rect.top) / (rect.height + vh * 0.35));
+        var count = Math.ceil(p * words.length);
+        if (count === lit) return;
+        for (var i = 0; i < words.length; i++) words[i].classList.toggle("is-lit", i < count);
+        lit = count;
+      } });
+    });
+
+    if (finePointer) {
+      root.classList.add("has-parallax");
+
+      document.querySelectorAll("[data-parallax]").forEach(function (el) {
+        scenes.push({ el: el, update: function (rect, vh) {
+          var y = el.dataset.parallax === "hero"
+            ? Math.max(0, -rect.top) * 0.22
+            : -centerProgress(rect, vh) * rect.height * 0.08;
+          setVar(el, "--parallax-y", y.toFixed(1) + "px");
+        } });
+      });
+
+      document.querySelectorAll("[data-drift]").forEach(function (el) {
+        var amount = Number(el.dataset.drift) || 30;
+        scenes.push({ el: el, update: function (rect, vh) {
+          setVar(el, "--drift-y", (centerProgress(rect, vh) * amount * 2).toFixed(1) + "px");
+        } });
+      });
+    }
+  }
+
+  if (scenes.length) {
     var visible = [];
     var ticking = false;
 
-    var updateParallax = function () {
+    var render = function (list) {
       ticking = false;
       var vh = window.innerHeight;
-      visible.forEach(function (el) {
-        var rect = el.getBoundingClientRect();
-        var y;
-        if (el.dataset.parallax === "hero") {
-          y = Math.max(0, -rect.top) * 0.22;
-        } else {
-          var progress = (rect.top + rect.height / 2 - vh / 2) / (vh + rect.height);
-          progress = Math.max(-0.5, Math.min(0.5, progress));
-          y = -progress * rect.height * 0.08;
-        }
-        el.style.setProperty("--parallax-y", y.toFixed(1) + "px");
+      list.forEach(function (scene) {
+        scene.update(scene.el.getBoundingClientRect(), vh);
       });
     };
 
-    var requestParallax = function () {
+    var requestRender = function () {
       if (!ticking && visible.length) {
         ticking = true;
-        requestAnimationFrame(updateParallax);
+        requestAnimationFrame(function () { render(visible); });
       }
     };
 
     var watcher = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
-        var i = visible.indexOf(entry.target);
-        if (entry.isIntersecting && i === -1) visible.push(entry.target);
-        if (!entry.isIntersecting && i !== -1) visible.splice(i, 1);
+        scenes.forEach(function (scene) {
+          if (scene.el !== entry.target) return;
+          var i = visible.indexOf(scene);
+          if (entry.isIntersecting && i === -1) visible.push(scene);
+          if (!entry.isIntersecting && i !== -1) {
+            visible.splice(i, 1);
+            scene.update(entry.target.getBoundingClientRect(), window.innerHeight); // état final propre
+          }
+        });
       });
-      requestParallax();
+      requestRender();
     }, { rootMargin: "10% 0px" });
 
-    layers.forEach(function (el) { watcher.observe(el); });
-    window.addEventListener("scroll", requestParallax, { passive: true });
-    window.addEventListener("resize", requestParallax);
+    scenes.forEach(function (scene) { watcher.observe(scene.el); });
+    render(scenes); // état de départ correct, même si la page s'ouvre au milieu
+    window.addEventListener("scroll", requestRender, { passive: true });
+    window.addEventListener("resize", requestRender);
+  }
+
+  // Découpe une citation en mots (simples <span>, la mise en page ne bouge pas)
+  function wrapInk(node) {
+    Array.prototype.slice.call(node.childNodes).forEach(function (child) {
+      if (child.nodeType === 3) {
+        var fragment = document.createDocumentFragment();
+        child.textContent.split(SPACES).forEach(function (part) {
+          if (!part) return;
+          if (SPACES.test(part)) {
+            fragment.appendChild(document.createTextNode(part));
+            return;
+          }
+          var word = document.createElement("span");
+          word.className = "ink-word";
+          word.textContent = part;
+          fragment.appendChild(word);
+        });
+        node.replaceChild(fragment, child);
+      } else if (child.nodeType === 1 && child.tagName !== "BR") {
+        wrapInk(child);
+      }
+    });
   }
 
   /* ---------- 4. Ouverture de page ----------
