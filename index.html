@@ -56,10 +56,16 @@
           <li style="--i:0"><a class="menu__link" href="projets.html"><span>01</span>Nos projets</a></li>
           <li style="--i:1"><a class="menu__link" href="services.html"><span>02</span>Nos services</a></li>
           <li style="--i:2"><a class="menu__link" href="apropos.html"><span>03</span>À propos</a></li>
-          <li style="--i:3"><a class="menu__link" href="contact.html"><span>04</span>Décrire mon projet</a></li>
+          <li style="--i:3"><a class="menu__link" href="professionnels.html"><span>04</span>Professionnels</a></li>
+          <li style="--i:4"><a class="menu__link" href="contact.html"><span>05</span>Décrire mon projet</a></li>
         </ul>
       </nav>
       <div class="menu__aside">
+        <div>
+          <p class="label">Filtrer les projets</p>
+          <a href="projets.html?filtre=interieur">Projets intérieurs</a>
+          <a href="projets.html?filtre=exterieur">Projets extérieurs</a>
+        </div>
         <div>
           <p class="label">Contact</p>
           <a href="mailto:contact@domaine.fr">contact@[domaine].fr</a>
@@ -113,9 +119,18 @@
     <!-- ===== 3. LAISSER LA PLACE À L'IMAGE (carrousel des projets) ===== -->
     <section class="selection" aria-labelledby="selection-titre">
       <div class="container">
-        <div class="section-head">
+        <div class="section-head selection__head">
           <h2 class="h2" id="selection-titre" data-reveal="lines">Laisser la place à l’image</h2>
-          <p class="section-head__text" data-reveal>Une sélection de maisons et d’intérieurs livrés récemment.</p>
+          <div class="selection__aside" data-reveal>
+            <p class="section-head__text">Une sélection de maisons et d’intérieurs livrés récemment.</p>
+            <!-- Accès direct aux catégories : ouvre « Nos projets » avec le filtre déjà actif
+                 (recommandation n° 1 du rapport UX). Compteurs remplis par js/carousel.js -->
+            <nav class="filters filters--links" aria-label="Voir les projets par catégorie">
+              <a class="chip" href="projets.html">Tous <span data-count="tous"></span></a>
+              <a class="chip" href="projets.html?filtre=interieur">Intérieur <span data-count="interieur"></span></a>
+              <a class="chip" href="projets.html?filtre=exterieur">Extérieur <span data-count="exterieur"></span></a>
+            </nav>
+          </div>
         </div>
 
         <!-- Les diapositives sont générées par js/carousel.js
@@ -225,6 +240,7 @@
             <li><a class="link-hover" href="projets.html">Nos projets</a></li>
             <li><a class="link-hover" href="services.html">Nos services</a></li>
             <li><a class="link-hover" href="apropos.html">À propos</a></li>
+            <li><a class="link-hover" href="professionnels.html">Professionnels</a></li>
             <li><a class="link-hover" href="contact.html">Décrire mon projet</a></li>
           </ul>
         </nav>

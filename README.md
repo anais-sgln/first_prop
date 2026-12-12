@@ -14,19 +14,20 @@ Une connexion internet est nécessaire pour afficher les photos provisoires (hé
 
 | Fichier | Page | Contenu |
 |---|---|---|
-| `index.html` | Accueil | Hero, Le studio, carrousel de projets, témoignage, Ce qui nous distingue, Questions, CTA |
+| `index.html` | Accueil | Hero, Le studio, raccourcis Tous / Intérieur / Extérieur + carrousel de projets, témoignage, Ce qui nous distingue, Questions, CTA |
 | `projets.html` | Nos projets | Filtres Tous / Intérieur / Extérieur, vue Grille (2 + 1) ou Liste, compteur |
-| `projet-detail.html` | Fiche projet | Une seule page pour tous les projets : `projet-detail.html?id=villa-pinede` |
+| `projet-detail.html` | Fiche projet | Une seule page pour tous les projets : `projet-detail.html?id=villa-pinede`. Surface et durée en chiffres clés dès le hero, barre « Projet suivant » sous la photo |
 | `services.html` | Nos services | 4 prestations en alternance image / texte, Quatre étapes |
 | `apropos.html` | À propos | Visuel, Regard, Deux regards, chiffres clés, Approche (onglets) |
 | `contact.html` | Décrire mon projet | Formulaire complet avec validation et envoi simulé |
+| `professionnels.html` | Professionnels | Espace collaboration (architectes, décorateurs, agents…) et formulaire « Proposer une collaboration » (envoi simulé) |
 | `mentions-legales.html` | Mentions légales | Ajoutée pour les liens du footer et du formulaire |
 
 ## Organisation des fichiers
 
 ```
 ALTO/
-├── *.html                    les 7 pages
+├── *.html                    les 8 pages
 ├── assets/
 │   ├── fonts/                Sora (titres), Inter (textes), Jost (logo) — woff2
 │   ├── icons/favicon.svg
@@ -49,7 +50,7 @@ ALTO/
     ├── projets.js            filtres, grille / liste
     ├── projet-detail.js      remplissage de la fiche selon ?id=
     ├── apropos.js            onglets « Approche », chiffres animés
-    └── formulaire.js         validation et envoi simulé
+    └── formulaire.js         validation et envoi simulé (les deux formulaires)
 ```
 
 Les fichiers ★ sont ceux à modifier pour changer le contenu sans toucher à la structure.
@@ -112,16 +113,21 @@ Le carrousel de l'accueil change de projet avec un « panneau coulissant » : la
 
 Également : entrée du header à la première page visitée, transitions de page natives (View Transitions, sans délai), filets de la FAQ et de la liste des projets qui se tracent, boutons qui se remplissent depuis le bas. Sur écran tactile, ni parallaxe ni effets de survol. Avec la préférence système « réduire les animations », tout s'affiche directement.
 
+## Évolutions après les tests utilisateurs (décembre 2026)
+
+Le détail des modifications, les contenus à valider et les besoins Back-End
+sont dans **`BILAN-MODIFICATIONS.md`**.
+
 ## Fonctionnalités
 
 - Navigation complète : menu plein écran (souris, clavier, Échap), logo vers l'accueil, liens du footer, boutons d'appel à l'action.
 - Header transparent dont la couleur s'adapte à la section située dessous.
 - Carrousel de projets : flèches, clavier, glissement du doigt sur mobile.
 - Curseur « Explorer » au survol des grandes images (souris uniquement).
-- Filtres et vue Grille / Liste, mémorisés dans l'adresse (`?filtre=interieur&vue=liste`).
+- Filtres et vue Grille / Liste, mémorisés dans l'adresse (`?filtre=interieur&vue=liste`), accessibles directement depuis l'accueil et le menu. Filtre par style préparé (voir `js/projets.js`), masqué tant que les projets n'ont pas de champ `style`.
 - Fiche projet dynamique avec projet précédent / suivant en boucle.
 - Onglets accessibles au clavier, chiffres clés animés.
-- Formulaire : champs obligatoires, formats (e-mail, téléphone, surface), messages d'erreur sous chaque champ, focus sur la première erreur, état de chargement, confirmation personnalisée. **Aucune donnée n'est envoyée.**
+- Deux formulaires (particuliers, professionnels) : champs obligatoires, formats (e-mail, téléphone, surface), messages d'erreur sous chaque champ, focus sur la première erreur, état de chargement, confirmation personnalisée. **Aucune donnée n'est envoyée.**
 - Responsive de 1440 à 375 px, sans débordement horizontal.
 - Accessibilité : HTML sémantique, lien « Aller au contenu », focus visibles, textes alternatifs, `aria-pressed`, `aria-expanded`, `aria-live`, onglets ARIA, cibles tactiles ≥ 44 px, `prefers-reduced-motion`.
 - Performances : polices locales préchargées, images en `loading="lazy"` et `srcset`, aucune dépendance externe en JavaScript.
@@ -139,7 +145,7 @@ Le carrousel de l'accueil change de projet avec un « panneau coulissant » : la
 ## Future phase Back-End
 
 - **Projets** : remplacer `js/data/projets-data.js` par un appel à une API ou un CMS renvoyant le même format (`id`, `titre`, `categorie`, `images`…). Les pages n'ont pas à changer.
-- **Formulaire** : dans `js/formulaire.js`, remplacer le contenu de la fonction `envoyerDemande()` par l'appel `fetch()` indiqué en commentaire. Prévoir côté serveur : validation, protection anti-spam (champ piège ou captcha), envoi des e-mails (accusé de réception au client et notification au studio), stockage conforme au RGPD.
+- **Formulaires** : dans `js/formulaire.js`, remplacer le contenu de la fonction `envoyerDemande(type, donnees)` par l'appel `fetch()` indiqué en commentaire (`/api/demandes` pour les particuliers, `/api/collaborations` pour les professionnels). Prévoir côté serveur : validation, protection anti-spam (champ piège ou captcha), envoi des e-mails (accusé de réception au client et notification au studio), stockage conforme au RGPD.
 - **Prise de rendez-vous** : le lien « Prendre rendez-vous directement » ouvre un e-mail ; il pourra pointer vers un outil d'agenda en ligne.
 - **Langues** : traductions EN et AR (l'arabe demande `dir="rtl"` et une mise en page miroir).
 - **Mentions légales** : à compléter avec les informations du studio.

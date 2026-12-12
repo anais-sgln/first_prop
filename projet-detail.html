@@ -56,10 +56,16 @@
           <li style="--i:0"><a class="menu__link" href="projets.html"><span>01</span>Nos projets</a></li>
           <li style="--i:1"><a class="menu__link" href="services.html"><span>02</span>Nos services</a></li>
           <li style="--i:2"><a class="menu__link" href="apropos.html"><span>03</span>À propos</a></li>
-          <li style="--i:3"><a class="menu__link" href="contact.html"><span>04</span>Décrire mon projet</a></li>
+          <li style="--i:3"><a class="menu__link" href="professionnels.html"><span>04</span>Professionnels</a></li>
+          <li style="--i:4"><a class="menu__link" href="contact.html"><span>05</span>Décrire mon projet</a></li>
         </ul>
       </nav>
       <div class="menu__aside">
+        <div>
+          <p class="label">Filtrer les projets</p>
+          <a href="projets.html?filtre=interieur">Projets intérieurs</a>
+          <a href="projets.html?filtre=exterieur">Projets extérieurs</a>
+        </div>
         <div>
           <p class="label">Contact</p>
           <a href="mailto:contact@domaine.fr">contact@[domaine].fr</a>
@@ -90,19 +96,34 @@
         <img data-field="couverture" alt="" fetchpriority="high" data-sizes="100vw">
       </div>
       <div class="project-hero__content container container--wide">
-        <h1 class="display project-hero__title" data-field="titre" data-reveal="lines" data-reveal-delay="250">Maison Horizon</h1>
+        <!-- Titre à gauche, chiffres clés (surface, durée) à droite :
+             visibles dès l'arrivée, sans défiler (recommandation n° 3 du rapport UX) -->
+        <div class="project-hero__head">
+          <h1 class="display project-hero__title" data-field="titre" data-reveal="lines" data-reveal-delay="250">Maison Horizon</h1>
+          <dl class="project-keys">
+            <div><dt class="label">Surface</dt><dd data-field="surface">420 m²</dd></div>
+            <div><dt class="label">Durée du chantier</dt><dd data-field="duree">[18 mois]</dd></div>
+          </dl>
+        </div>
         <dl class="project-meta">
           <div><dt class="label">Lieu</dt><dd data-field="lieu">Saint-Tropez</dd></div>
           <div><dt class="label">Année</dt><dd data-field="annee">2025</dd></div>
-          <div><dt class="label">Surface</dt><dd data-field="surface">420 m²</dd></div>
           <div class="project-meta__wide"><dt class="label">Mission</dt><dd data-field="mission">Architecture, intérieur, suivi</dd></div>
-          <div><dt class="label">Durée</dt><dd data-field="duree">[18 mois]</dd></div>
         </dl>
       </div>
     </section>
 
     <!-- ===== 2. INTRODUCTION ===== -->
     <section class="project-intro">
+      <!-- Raccourcis juste sous la photo : retour à la liste et projet suivant -->
+      <nav class="project-bar container container--wide" aria-label="Parcourir les projets">
+        <a class="project-bar__back link-line" href="projets.html" data-back>Tous les projets</a>
+        <a class="project-bar__next" data-nav="next" href="projets.html">
+          <span class="label">Projet suivant</span>
+          <span class="project-nav__name"></span>
+          <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h11M9 3.5L13.5 8 9 12.5" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>
+        </a>
+      </nav>
       <div class="container container--wide project-intro__inner">
         <h2 class="h2" data-field="titreIntro" data-reveal="lines">Une maison tournée vers <span class="accent">la lumière du soir</span></h2>
         <div class="project-intro__text" data-reveal>
@@ -130,11 +151,11 @@
     <nav class="project-nav" aria-label="Autres projets" data-header="light">
       <a class="project-nav__item" data-nav="prev" href="projets.html">
         <span class="media"><img alt="" loading="lazy" data-sizes="50vw"></span>
-        <span class="project-nav__text"><span class="label">Projet précédent</span><span class="project-nav__name"></span></span>
+        <span class="project-nav__text"><span class="project-nav__cue label"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M13.5 8h-11M7 3.5L2.5 8 7 12.5" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>Projet précédent</span><span class="project-nav__name"></span></span>
       </a>
-      <a class="project-nav__item" data-nav="next" href="projets.html">
+      <a class="project-nav__item project-nav__item--next" data-nav="next" href="projets.html">
         <span class="media"><img alt="" loading="lazy" data-sizes="50vw"></span>
-        <span class="project-nav__text"><span class="label">Projet suivant</span><span class="project-nav__name"></span></span>
+        <span class="project-nav__text"><span class="project-nav__cue label">Projet suivant<svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h11M9 3.5L13.5 8 9 12.5" fill="none" stroke="currentColor" stroke-width="1.2"/></svg></span><span class="project-nav__name"></span></span>
       </a>
     </nav>
 
@@ -168,6 +189,7 @@
             <li><a class="link-hover" href="projets.html">Nos projets</a></li>
             <li><a class="link-hover" href="services.html">Nos services</a></li>
             <li><a class="link-hover" href="apropos.html">À propos</a></li>
+            <li><a class="link-hover" href="professionnels.html">Professionnels</a></li>
             <li><a class="link-hover" href="contact.html">Décrire mon projet</a></li>
           </ul>
         </nav>

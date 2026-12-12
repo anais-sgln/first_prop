@@ -56,10 +56,16 @@
           <li style="--i:0"><a class="menu__link" href="projets.html"><span>01</span>Nos projets</a></li>
           <li style="--i:1"><a class="menu__link" href="services.html"><span>02</span>Nos services</a></li>
           <li style="--i:2"><a class="menu__link" href="apropos.html"><span>03</span>À propos</a></li>
-          <li style="--i:3"><a class="menu__link" href="contact.html" aria-current="page"><span>04</span>Décrire mon projet</a></li>
+          <li style="--i:3"><a class="menu__link" href="professionnels.html"><span>04</span>Professionnels</a></li>
+          <li style="--i:4"><a class="menu__link" href="contact.html" aria-current="page"><span>05</span>Décrire mon projet</a></li>
         </ul>
       </nav>
       <div class="menu__aside">
+        <div>
+          <p class="label">Filtrer les projets</p>
+          <a href="projets.html?filtre=interieur">Projets intérieurs</a>
+          <a href="projets.html?filtre=exterieur">Projets extérieurs</a>
+        </div>
         <div>
           <p class="label">Contact</p>
           <a href="mailto:contact@domaine.fr">contact@[domaine].fr</a>
@@ -99,12 +105,14 @@
             <li><a href="https://wa.me/33000000000" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 19.5l1.1-3.6A8 8 0 1 1 8.4 18.6z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M9.2 8.6c.2-.4.5-.4.8-.4l.4.1.8 1.8-.6.8c.4.9 1.2 1.7 2.2 2.2l.8-.6 1.8.8v.4c0 .4-.2.7-.5.9-.6.4-1.4.4-2.1.1a8 8 0 0 1-3.8-3.8c-.3-.7-.3-1.5.2-2.3z" fill="currentColor"/></svg><span>Écrire sur WhatsApp</span><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 11.5l7-7M5.5 4.5h6v6" fill="none" stroke="currentColor" stroke-width="1.2"/></svg></a></li>
             <li><a href="tel:+33000000000"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.2 2h2.3l1.1 3-1.5 1a7.5 7.5 0 0 0 4 4l1-1.5 3 1.1v2.3c0 .6-.5 1.1-1.1 1.1A11.4 11.4 0 0 1 2.1 3.1C2.1 2.5 2.6 2 3.2 2z" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round"/></svg><span>+33 [téléphone]</span><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 11.5l7-7M5.5 4.5h6v6" fill="none" stroke="currentColor" stroke-width="1.2"/></svg></a></li>
           </ul>
+          <!-- Aiguillage des professionnels vers leur propre formulaire -->
+          <p class="contact__pro">Architecte, décorateur, agent immobilier ? <a class="link-line" href="professionnels.html#collaborer">Proposer une collaboration</a></p>
         </aside>
 
         <!-- ===== Colonne droite : formulaire =====
              Rien n'est envoyé à un serveur : l'envoi est simulé dans js/formulaire.js -->
         <div class="contact__form-wrap">
-          <form class="form" id="project-form" novalidate>
+          <form class="form" id="project-form" data-form="projet" data-success="form-success" novalidate>
             <p class="form__note">* champs obligatoires</p>
 
             <div class="form__grid">
@@ -208,18 +216,18 @@
             </div>
 
             <button class="btn-dark form__submit" type="submit">
-              <span class="form__submit-label">Envoyer ma demande</span>
+              <span class="form__submit-label">Envoyer mon projet</span>
             </button>
           </form>
 
           <!-- Message de confirmation (affiché après un envoi valide) -->
           <div class="form-success" id="form-success" tabindex="-1" hidden>
-            <p class="label">Demande envoyée</p>
+            <p class="label">Projet envoyé</p>
             <h2 class="h2">Merci<span data-success-name></span>.</h2>
             <p class="lead">Votre demande a bien été reçue. Vous allez recevoir une réponse automatique, puis une proposition de rendez-vous sous 48 h.</p>
             <div class="form-success__actions">
               <a class="link-line" href="projets.html">Découvrir nos projets</a>
-              <button class="link-line" type="button" data-form-reset>Envoyer une autre demande</button>
+              <button class="link-line" type="button" data-form-reset>Décrire un autre projet</button>
             </div>
           </div>
         </div>
@@ -245,6 +253,7 @@
             <li><a class="link-hover" href="projets.html">Nos projets</a></li>
             <li><a class="link-hover" href="services.html">Nos services</a></li>
             <li><a class="link-hover" href="apropos.html">À propos</a></li>
+            <li><a class="link-hover" href="professionnels.html">Professionnels</a></li>
             <li><a class="link-hover" href="contact.html">Décrire mon projet</a></li>
           </ul>
         </nav>

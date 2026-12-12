@@ -9,8 +9,19 @@
 (function () {
   "use strict";
 
+  if (typeof PROJETS === "undefined") return;
+
+  /* ---------- Raccourcis Tous / Intérieur / Extérieur (au-dessus du carrousel) ----------
+     Même compteurs que les filtres de « Nos projets ».                  */
+  document.querySelectorAll(".filters--links [data-count]").forEach(function (el) {
+    var cat = el.dataset.count;
+    el.textContent = PROJETS.filter(function (p) {
+      return cat === "tous" || p.categorie === cat;
+    }).length;
+  });
+
   var carousel = document.querySelector("[data-carousel]");
-  if (!carousel || typeof PROJETS === "undefined") return;
+  if (!carousel) return;
 
   var track = carousel.querySelector(".carousel__track");
   var prevBtn = carousel.querySelector(".carousel__arrow--prev");
@@ -35,7 +46,7 @@
       '<span class="media"><img alt="" ' + (index === 0 ? "" : 'loading="lazy" ') + 'data-sizes="100vw"></span>' +
       '<span class="carousel__caption">' +
         '<span class="carousel__name h2">' + projet.titre + "</span>" +
-        '<span class="carousel__meta label">' + projet.lieu + " · " + projet.surface + "</span>" +
+        '<span class="carousel__meta label">' + CATEGORIES[projet.categorie] + " · " + projet.lieu + "</span>" +
       "</span>";
 
     var img = slide.querySelector("img");

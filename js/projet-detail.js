@@ -52,10 +52,26 @@
     next: PROJETS[(index + 1) % PROJETS.length],
   };
 
+  // Liens [data-nav] : grandes vignettes en bas de page + raccourci sous la photo
   document.querySelectorAll("[data-nav]").forEach(function (link) {
     var p = voisins[link.dataset.nav];
     link.href = "projet-detail.html?id=" + encodeURIComponent(p.id);
     link.querySelector(".project-nav__name").textContent = p.titre;
-    window.ALTO.setImage(link.querySelector("img"), p.images.couverture);
+    link.setAttribute("aria-label", (link.dataset.nav === "next" ? "Projet suivant : " : "Projet précédent : ") + p.titre);
+    var img = link.querySelector("img");
+    if (img) window.ALTO.setImage(img, p.images.couverture);
   });
+
+  /* ---------- « Tous les projets » ----------
+     Si l'on vient de « Nos projets » avec un filtre (ex. ?filtre=exterieur),
+     le retour conserve ce filtre.                                          */
+  var back = document.querySelector("[data-back]");
+  if (back && document.referrer) {
+    try {
+      var ref = new URL(document.referrer);
+      if (ref.origin === window.location.origin && /projets\.html$/.test(ref.pathname)) {
+        back.href = "projets.html" + ref.search;
+      }
+    } catch (e) { /* adresse illisible : lien par défaut */ }
+  }
 })();

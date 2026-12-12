@@ -266,6 +266,7 @@
 }
 
 .js .hero__text,
+.js .project-keys > div,
 .js .project-meta > div {
   opacity: 0;
   transform: translateY(var(--rise));
@@ -275,13 +276,15 @@
 }
 
 .js .hero__text           { transition-delay: 0.55s; }
+.js .project-keys > div,
 .js .project-meta > div   { transition-delay: calc(0.45s + var(--i, 0) * var(--stagger)); }
-.js .project-meta > div:nth-child(2) { --i: 1; }
-.js .project-meta > div:nth-child(3) { --i: 2; }
-.js .project-meta > div:nth-child(4) { --i: 3; }
-.js .project-meta > div:nth-child(5) { --i: 4; }
+.js .project-keys > div:nth-child(2) { --i: 1; }
+.js .project-meta > div:nth-child(1) { --i: 2; }
+.js .project-meta > div:nth-child(2) { --i: 3; }
+.js .project-meta > div:nth-child(3) { --i: 4; }
 
 .is-ready .hero__text,
+.is-ready .project-keys > div,
 .is-ready .project-meta > div {
   opacity: 1;
   transform: none;
@@ -539,6 +542,7 @@
   .js [data-reveal="image"],
   .js [data-reveal="frame"],
   .js .hero__text,
+  .js .project-keys > div,
   .js .project-meta > div,
   .js:not(.is-return) .site-header__logo,
   .js:not(.is-return) .menu-toggle,

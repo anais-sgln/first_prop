@@ -3,9 +3,17 @@
    1. Génère les cartes à partir de js/data/projets-data.js
    2. Filtres Tous / Intérieur / Extérieur
    3. Bascule Grille / Liste
+   4. (Préparé, inactif) Filtre par style
    Le filtre et l'affichage choisis sont gardés dans l'adresse de la page
    (ex. projets.html?filtre=interieur&vue=liste) : un lien partagé ou un
-   retour arrière retrouve le même état.
+   retour arrière retrouve le même état. L'accueil et le menu pointent
+   directement vers projets.html?filtre=interieur / ?filtre=exterieur.
+
+   Filtre par style (piste du rapport UX, non validée) : il suffit
+   d'ajouter `style: "contemporain"` (par ex.) aux projets dans
+   js/data/projets-data.js et le libellé dans STYLES. Les pastilles
+   apparaissent alors automatiquement sous les filtres, avec ?style=…
+   dans l'adresse. Tant qu'aucun projet n'a de style, rien ne s'affiche.
    ========================================================================== */
 
 (function () {
@@ -19,9 +27,19 @@
   var visibleCount = document.querySelector("[data-visible]");
   var totalCount = document.querySelector("[data-total]");
 
+  var styleGroup = document.querySelector("[data-style-filters]");
+  var STYLE_LABELS = typeof STYLES !== "undefined" ? STYLES : {};
+
+  // Styles réellement présents dans les données (vide pour l'instant)
+  var stylesDisponibles = PROJETS.reduce(function (acc, p) {
+    if (p.style && acc.indexOf(p.style) === -1) acc.push(p.style);
+    return acc;
+  }, []);
+
   var params = new URLSearchParams(window.location.search);
   var state = {
     filtre: ["tous", "interieur", "exterieur"].indexOf(params.get("filtre")) !== -1 ? params.get("filtre") : "tous",
+    style: stylesDisponibles.indexOf(params.get("style")) !== -1 ? params.get("style") : "",
     vue: params.get("vue") === "liste" ? "liste" : "grille",
   };
 
@@ -76,7 +94,9 @@
   /* ---------- Affichage ---------- */
   function getVisible() {
     return PROJETS.filter(function (p) {
-      return state.filtre === "tous" || p.categorie === state.filtre;
+      var okCategorie = state.filtre === "tous" || p.categorie === state.filtre;
+      var okStyle = !state.style || p.style === state.style;
+      return okCategorie && okStyle;
     });
   }
 
@@ -115,9 +135,17 @@
       btn.classList.toggle("is-active", on);
       btn.setAttribute("aria-pressed", on);
     });
+    if (styleGroup) {
+      styleGroup.querySelectorAll("[data-style]").forEach(function (btn) {
+        var on = btn.dataset.style === state.style;
+        btn.classList.toggle("is-active", on);
+        btn.setAttribute("aria-pressed", on);
+      });
+    }
 
     var query = new URLSearchParams();
     if (state.filtre !== "tous") query.set("filtre", state.filtre);
+    if (state.style) query.set("style", state.style);
     if (state.vue !== "grille") query.set("vue", state.vue);
     var qs = query.toString();
     history.replaceState(null, "", window.location.pathname + (qs ? "?" + qs : ""));
@@ -150,6 +178,22 @@
       if (btn.dataset.view !== state.vue) update({ vue: btn.dataset.view });
     });
   });
+
+  /* ---------- 4. Filtre par style (préparé) ----------
+     Construit les pastilles seulement si des styles existent dans les données.
+     Un second clic sur le style actif le désélectionne.                  */
+  if (styleGroup && stylesDisponibles.length) {
+    styleGroup.innerHTML = stylesDisponibles.map(function (st) {
+      return '<button class="chip" type="button" data-style="' + st + '" aria-pressed="false">' +
+        (STYLE_LABELS[st] || st) + "</button>";
+    }).join("");
+    styleGroup.hidden = false;
+    styleGroup.querySelectorAll("[data-style]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        update({ style: btn.dataset.style === state.style ? "" : btn.dataset.style });
+      });
+    });
+  }
 
   // Nombre de projets par catégorie dans les filtres (« TOUS 8 »)
   document.querySelectorAll("[data-count]").forEach(function (el) {

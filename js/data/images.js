@@ -59,4 +59,12 @@ const IMAGES = {
   contact: {
     visuel: unsplash("1698846296220-e44d9d4b9100"),         // plan dessiné à la main
   },
+
+  // Page « Professionnels » : photos provisoires reprises des autres pages,
+  // à remplacer par des images du studio (matériauthèque, atelier, chantier…)
+  professionnels: {
+    hero: unsplash("1749212387838-c4c4e6e58348"),           // échantillons de marbre et de pierre
+    collaboration: unsplash("1603901622056-0a5bee231395"),  // plans, crayons, règle
+    appel: unsplash("1523217582562-09d0def993a6"),          // maison blanche en béton
+  },
 };

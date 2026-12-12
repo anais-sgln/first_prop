@@ -17,8 +17,13 @@
    Plus tard, ces données pourront venir d'une API (voir README) :
    seul ce fichier sera remplacé, la structure des pages ne changera pas.
 
-   ⚠ Les projets 5 à 8, tous les textes entre crochets et les photos
-   sont provisoires.
+   Champ facultatif « style » (ex. style: "contemporain") : prépare le
+   futur filtre par style de « Nos projets » (piste du rapport UX, non
+   validée). Aucun projet n'en a pour l'instant : le filtre reste masqué.
+   Libellés dans STYLES, en bas de ce fichier.
+
+   ⚠ Les projets 5 à 8, tous les textes entre crochets (dont les durées
+   de chantier) et les photos sont provisoires.
    ========================================================================== */
 
 const PROJETS = [
@@ -221,3 +226,8 @@ const CATEGORIES = {
   interieur: "Intérieur",
   exterieur: "Extérieur",
 };
+
+/* Libellés des styles (filtre par style préparé, inactif tant que
+   les projets n'ont pas de champ « style »). Exemple :
+   const STYLES = { contemporain: "Contemporain", mediterraneen: "Méditerranéen" }; */
+const STYLES = {};
